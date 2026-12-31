@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 2 AIML Study Hub — Pro Edition (Jan 1 – Apr 30, 2027)</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            },
+            colors: {
+              obsidian: '#0b1020',
+              surface: '#12192d',
+              surface2: '#172038',
+              stroke: '#24304d',
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <!-- Critical fallback CSS & animations so navigation works cleanly even on slow networks -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-obsidian: #0b1020;
+      --bg-surface: #12192d;
+      --bg-surface2: #172038;
+      --border-stroke: #24304d;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    /* Tab panel visibility enforced independently of Tailwind CDN */
+    .tab-panel { display: none; }
+    .tab-panel.is-active {
+      display: block;
+      animation: panelFade 0.2s ease-out;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Navigation fallback styles */
+    .nav-btn, .nav-btn-mob, button, a {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+      color: #94a3b8;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover {
+      color: #ffffff;
+      background: #172038;
+    }
+    .nav-btn.is-active {
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(14,165,233,0.22), rgba(139,92,246,0.22));
+      border-color: rgba(56,189,248,0.4);
+    }
+    .nav-btn-mob {
+      flex-shrink: 0;
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #94a3b8;
+      background: #12192d;
+      border: 1px solid #24304d;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn-mob.is-active {
+      color: #ffffff;
+      background: linear-gradient(90deg, #0284c7, #7c3aed);
+      border-color: transparent;
+    }
+    /* Custom scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b1020; }
+    ::-webkit-scrollbar-thumb { background: #24304d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    /* Modal visibility fallback */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    /* Typing test character highlighting */
+    .ty-char { white-space: pre-wrap; }
+    .ty-ok { color: #34d399; }
+    .ty-err { color: #fb7185; background: rgba(244,63,94,0.22); border-radius: 2px; }
+    .ty-cur { background: rgba(56,189,248,0.28); border-bottom: 2px solid #38bdf8; color: #f8fafc; }
+    .ty-rem { color: #64748b; }
+    /* Live README markdown preview styling */
+    .md-preview h1 { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 0 0 0.4rem; }
+    .md-preview h2 { font-size: 1rem; font-weight: 700; color: #38bdf8; margin: 1rem 0 0.4rem; border-bottom: 1px solid #24304d; padding-bottom: 0.25rem; }
+    .md-preview p { color: #cbd5e1; font-size: 0.85rem; margin: 0.35rem 0; line-height: 1.55; }
+    .md-preview ul { list-style: disc; padding-left: 1.25rem; color: #cbd5e1; font-size: 0.84rem; margin: 0.35rem 0; }
+    .md-preview li { margin: 0.2rem 0; }
+    .md-preview code { background: #0b1020; border: 1px solid #24304d; color: #67e8f9; padding: 0.1rem 0.35rem; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+    .md-preview a { color: #38bdf8; text-decoration: underline; }
+    /* Toast */
+    #toast-box {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 70;
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    #toast-box.is-show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    /* Expandable Step-by-Step How-To Guide styling */
+    .step-list {
+      list-style: decimal;
+      padding-left: 1.15rem;
+      margin: 0;
+    }
+    .step-list li {
+      margin: 0.35rem 0;
+      line-height: 1.48;
+    }
+    .step-cmd-box {
+      margin-top: 0.3rem;
+      background: #070b16;
+      border: 1px solid #24304d;
+      border-radius: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .step-cmd-box code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      color: #6ee7b7;
+      white-space: pre-wrap;
+      word-break: break-all;
+      line-height: 1.45;
+      flex: 1;
+      min-width: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-200 antialiased">
+
+  <!-- Main App Shell -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 xl:w-72 shrink-0 bg-surface border-r border-stroke lg:sticky lg:top-0 lg:h-screen z-40">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-stroke">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-violet-600 flex items-center justify-center text-white font-extrabold text-sm shadow-lg shrink-0">
+            AI
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold text-white truncate">Sem 2 AIML Hub</h1>
+            <p class="text-[11px] text-slate-400 truncate">UIT · Karnavati Univ · GenAI</p>
+          </div>
+        </div>
+        <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-obsidian border border-stroke flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">Overall Plan</span>
+          <span id="sidebar-progress-pct" class="font-bold text-sky-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden mt-1.5">
+          <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-sky-500 via-violet-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Main Navigation">
+        <button type="button" data-tab="overview" class="nav-btn is-active">
+          <span aria-hidden="true" class="text-base pointer-events-none">📊</span>
+          <span class="pointer-events-none">Overview & Progress</span>
+        </button>
+        <button type="button" data-tab="planner" class="nav-btn">
+          <span aria-hidden="true" class="text-base pointer-events-none">📅</span>
+          <span class="pointer-events-none">120-Day Planner</span>
+        </button>
+        <button type="button" data-tab="typing" class="nav-btn">
+          <span aria-hidden="true" class="text-base pointer-events-none">⌨️</span>
+          <span class="pointer-events-none">Typing Lab (10–15m)</span>
+        </button>
+        <button type="button" data-tab="github" class="nav-btn">
+          <span aria-hidden="true" class="text-base pointer-events-none">🐙</span>
+          <span class="pointer-events-none">GitHub Profile Pro</span>
+        </button>
+        <button type="button" data-tab="linkedin" class="nav-btn">
+          <span aria-hidden="true" class="text-base pointer-events-none">💼</span>
+          <span class="pointer-events-none">LinkedIn Profile Pro</span>
+        </button>
+        <button type="button" data-tab="setup" class="nav-btn">
+          <span aria-hidden="true" class="text-base pointer-events-none">🛠️</span>
+          <span class="pointer-events-none">Setup & VS Code</span>
+        </button>
+        <button type="button" data-tab="resources" class="nav-btn">
+          <span aria-hidden="true" class="text-base pointer-events-none">▶️</span>
+          <span class="pointer-events-none">YouTube & Resources</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Backup Controls -->
+      <div class="p-3 border-t border-stroke space-y-2">
+        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 px-1">Jan 1 – Apr 30, 2027 · Auto-Saved</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="btn-export-side" class="px-2.5 py-2 rounded-xl bg-surface2 hover:bg-slate-700/70 text-[11px] font-semibold text-slate-200 border border-stroke transition">
+            ⬇ Backup
+          </button>
+          <button type="button" id="btn-import-side" class="px-2.5 py-2 rounded-xl bg-surface2 hover:bg-slate-700/70 text-[11px] font-semibold text-slate-200 border border-stroke transition">
+            ⬆ Restore
+          </button>
+        </div>
+        <button type="button" id="btn-reset-side" class="w-full px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-[11px] font-semibold text-rose-300 border border-rose-500/25 transition">
+          Reset All Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Hidden File Input for JSON Import -->
+    <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
+
+    <!-- ==================== CONTENT AREA ==================== -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- MOBILE HEADER & SCROLLABLE TAB BAR -->
+      <header class="lg:hidden sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-stroke">
+        <div class="px-4 py-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-violet-600 flex items-center justify-center text-white font-extrabold text-xs shrink-0">AI</div>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-white truncate">Sem 2 AIML Hub</div>
+              <div class="text-[10px] text-slate-400 truncate">Jan 1 – Apr 30, 2027 · <span id="mob-progress-pct" class="text-sky-400 font-semibold">0%</span></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-export-mob" title="Backup JSON" class="px-2.5 py-1.5 rounded-lg bg-surface border border-stroke text-[11px] font-semibold text-slate-200">⬇</button>
+            <button type="button" id="btn-import-mob" title="Restore JSON" class="px-2.5 py-1.5 rounded-lg bg-surface border border-stroke text-[11px] font-semibold text-slate-200">⬆</button>
+          </div>
+        </div>
+        <nav class="px-3 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Mobile Navigation">
+          <button type="button" data-tab="overview" class="nav-btn-mob is-active">📊 Overview</button>
+          <button type="button" data-tab="planner" class="nav-btn-mob">📅 120-Day</button>
+          <button type="button" data-tab="typing" class="nav-btn-mob">⌨️ Typing</button>
+          <button type="button" data-tab="github" class="nav-btn-mob">🐙 GitHub</button>
+          <button type="button" data-tab="linkedin" class="nav-btn-mob">💼 LinkedIn</button>
+          <button type="button" data-tab="setup" class="nav-btn-mob">🛠️ Setup</button>
+          <button type="button" data-tab="resources" class="nav-btn-mob">▶️ Resources</button>
+        </nav>
+      </header>
+
+      <!-- MAIN PANELS WRAPPER -->
+      <main class="flex-1 w-full max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+        <!-- ==================== TAB 1: OVERVIEW ==================== -->
+        <section id="tab-overview" class="tab-panel is-active space-y-6">
+          <!-- Hero Banner -->
+          <div class="rounded-2xl bg-gradient-to-br from-surface via-surface2 to-obsidian border border-stroke p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-semibold">
+                B.Tech AIML (GenAI) · Sem 2 · Starts Jan 5, 2027
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Your Complete Sem 2 Command Center</h2>
+              <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+                120 days of structured C++ (DS), Python (PP), EM-II, Applied AI, daily 10–15 min typing, plus recruiter-ready GitHub &amp; LinkedIn profile builders.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" data-goto="planner" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 hover:opacity-95 text-white text-xs font-bold shadow-lg transition">
+                Open 120-Day Planner →
+              </button>
+              <button type="button" data-goto="typing" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-slate-700/60 border border-stroke text-slate-100 text-xs font-bold transition">
+                Start Typing Warm-Up
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            <button type="button" data-goto="planner" class="text-left bg-surface hover:bg-surface2 border border-stroke rounded-2xl p-4 transition">
+              <p class="text-[11px] font-semibold text-slate-400">Days Completed</p>
+              <p class="text-2xl font-extrabold text-white mt-1"><span id="kpi-days">0</span><span class="text-sm font-semibold text-slate-500">/120</span></p>
+              <p class="text-[11px] text-sky-400 mt-1"><span id="kpi-tasks">0</span>/480 tasks done</p>
+            </button>
+            <button type="button" data-goto="planner" class="text-left bg-surface hover:bg-surface2 border border-stroke rounded-2xl p-4 transition">
+              <p class="text-[11px] font-semibold text-slate-400">Best Streak</p>
+              <p class="text-2xl font-extrabold text-amber-400 mt-1"><span id="kpi-streak">0</span><span class="text-sm font-semibold text-slate-500"> days</span></p>
+              <p class="text-[11px] text-slate-400 mt-1">All 4 tasks / day</p>
+            </button>
+            <button type="button" data-goto="typing" class="text-left bg-surface hover:bg-surface2 border border-stroke rounded-2xl p-4 transition">
+              <p class="text-[11px] font-semibold text-slate-400">Peak Typing</p>
+              <p class="text-2xl font-extrabold text-emerald-400 mt-1"><span id="kpi-wpm">0</span><span class="text-sm font-semibold text-slate-500"> WPM</span></p>
+              <p class="text-[11px] text-slate-400 mt-1"><span id="kpi-typing-count">0</span> sessions logged</p>
+            </button>
+            <button type="button" data-goto="github" class="text-left bg-surface hover:bg-surface2 border border-stroke rounded-2xl p-4 transition">
+              <p class="text-[11px] font-semibold text-slate-400">GitHub Ready</p>
+              <p class="text-2xl font-extrabold text-violet-400 mt-1"><span id="kpi-gh">0</span>%</p>
+              <p class="text-[11px] text-slate-400 mt-1">Profile audit score</p>
+            </button>
+            <button type="button" data-goto="linkedin" class="col-span-2 lg:col-span-1 text-left bg-surface hover:bg-surface2 border border-stroke rounded-2xl p-4 transition">
+              <p class="text-[11px] font-semibold text-slate-400">LinkedIn Ready</p>
+              <p class="text-2xl font-extrabold text-cyan-400 mt-1"><span id="kpi-li">0</span>%</p>
+              <p class="text-[11px] text-slate-400 mt-1">Profile audit score</p>
+            </button>
+          </div>
+
+          <!-- 4-Month Roadmap Progress -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-white">4-Month Semester Roadmap</h3>
+                <p class="text-xs text-slate-400">Auto-updates as you tick off daily tasks in the 120-Day Planner</p>
+              </div>
+              <button type="button" id="btn-jump-next-ov" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-semibold transition">
+                Jump to Next Pending Day →
+              </button>
+            </div>
+            <div id="roadmap-bars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- All 7 Subjects Credit & Priority Tracker -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-white">All 7 Sem 2 Subjects (22 Total Credits)</h3>
+                <p class="text-xs text-slate-400">Click the status button on any subject to cycle: Not Started → In Progress → Exam Ready</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Core AIML (14 Cr)</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Medium (3 Cr)</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/30">CGPA Only (5 Cr)</span>
+              </div>
+            </div>
+            <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Weekly College Timetable (From Uploaded Sheet) -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-white">Morning Shift College Timetable (07:30 AM – 01:55 PM)</h3>
+                <p class="text-xs text-slate-400">Your daily study schedule syncs directly with your lab days (Wed DS-L · Fri PP-L &amp; AAI-L)</p>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[680px] text-xs text-left border-collapse">
+                <thead>
+                  <tr class="text-[11px] uppercase tracking-wider text-slate-400 border-b border-stroke">
+                    <th class="py-2.5 pr-3 font-semibold">Day</th>
+                    <th class="py-2.5 px-2 font-semibold">P1 (7:35)</th>
+                    <th class="py-2.5 px-2 font-semibold">P2 (8:25)</th>
+                    <th class="py-2.5 px-2 font-semibold">P3 (9:30)</th>
+                    <th class="py-2.5 px-2 font-semibold">P4 (10:20)</th>
+                    <th class="py-2.5 px-2 font-semibold text-center">Break</th>
+                    <th class="py-2.5 px-2 font-semibold">P6 (12:15)</th>
+                    <th class="py-2.5 pl-2 font-semibold">P7 (13:05)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stroke/60 text-slate-200">
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-sky-400">Mon</td>
+                    <td class="py-2.5 px-2">IWP <span class="text-slate-500">(SD)</span></td>
+                    <td class="py-2.5 px-2 text-slate-600">—</td>
+                    <td colspan="2" class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-semibold">IBM-L</span></td>
+                    <td class="py-2.5 px-2 text-center text-slate-500">11:25</td>
+                    <td class="py-2.5 px-2"><span class="text-emerald-300 font-semibold">EM-II</span> <span class="text-slate-500">(YV)</span></td>
+                    <td class="py-2.5 pl-2">EDG <span class="text-slate-500">(AB)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-sky-400">Tue</td>
+                    <td class="py-2.5 px-2 text-slate-600">—</td>
+                    <td class="py-2.5 px-2"><span class="text-violet-300 font-semibold">AAI</span> <span class="text-slate-500">(ST)</span></td>
+                    <td colspan="2" class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">IWP-L (SD/YK)</span></td>
+                    <td class="py-2.5 px-2 text-center text-slate-500">11:25</td>
+                    <td class="py-2.5 px-2"><span class="text-emerald-300 font-semibold">EM-II</span> <span class="text-slate-500">(YV)</span></td>
+                    <td class="py-2.5 pl-2 text-slate-400">IKS_MOOC</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-sky-400">Wed</td>
+                    <td class="py-2.5 px-2 text-slate-600">—</td>
+                    <td class="py-2.5 px-2"><span class="text-emerald-300 font-semibold">PP</span> <span class="text-slate-500">(BP)</span></td>
+                    <td colspan="2" class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">DS-L (KS/ARS)</span></td>
+                    <td class="py-2.5 px-2 text-center text-slate-500">11:25</td>
+                    <td class="py-2.5 px-2 text-indigo-300">IBM</td>
+                    <td class="py-2.5 pl-2"><span class="text-emerald-300 font-semibold">EM-II</span> <span class="text-slate-500">(YV)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-sky-400">Thu</td>
+                    <td class="py-2.5 px-2">IWP <span class="text-slate-500">(SD)</span></td>
+                    <td colspan="2" class="py-2.5 px-2"><span class="text-sky-300 font-semibold">DS</span> <span class="text-slate-500">(KS)</span></td>
+                    <td class="py-2.5 px-2">EDG <span class="text-slate-500">(AB)</span></td>
+                    <td class="py-2.5 px-2 text-center text-slate-500">11:25</td>
+                    <td colspan="2" class="py-2.5 pl-2"><span class="px-2 py-0.5 rounded bg-slate-500/20 text-slate-300 font-semibold">EDG-L (AB)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-sky-400">Fri</td>
+                    <td class="py-2.5 px-2 text-slate-600">—</td>
+                    <td colspan="2" class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">PP-L (BP/SAT)</span></td>
+                    <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">AAI-L</span></td>
+                    <td class="py-2.5 px-2 text-center text-slate-500">11:25</td>
+                    <td class="py-2.5 px-2"><span class="text-emerald-300 font-semibold">EM-II</span> <span class="text-slate-500">(YV)</span></td>
+                    <td class="py-2.5 pl-2"><span class="text-sky-300 font-semibold">DS</span> <span class="text-slate-500">(KS)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-3">Tip: Because college ends at 1:55 PM, doing your 1.5–2 hr self-study between 4:00 PM and 6:30 PM keeps evenings free and mornings fresh.</p>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: 120-DAY PLANNER ==================== -->
+        <section id="tab-planner" class="tab-panel space-y-5">
+          <div class="bg-surface border border-stroke rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">120-Day Daily Study Planner</h2>
+              <p class="text-xs text-slate-400">Friday, Jan 1, 2027 → Friday, Apr 30, 2027 · Every single day &amp; task now includes step-by-step How-To guides + copyable commands</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-jump-next-pl" class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-semibold transition">Next Pending →</button>
+              <button type="button" id="btn-reset-filters" class="px-3 py-2 rounded-xl bg-surface2 hover:bg-slate-700/70 border border-stroke text-slate-200 text-xs font-semibold transition">Reset Filters</button>
+            </div>
+          </div>
+
+          <!-- Active Selected Day Spotlight -->
+          <div id="day-spotlight" class="bg-gradient-to-br from-surface via-surface2 to-obsidian border border-sky-500/30 rounded-2xl p-5 space-y-4"></div>
+
+          <!-- Filters Bar -->
+          <div class="bg-surface border border-stroke rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-semibold text-slate-400 mr-1">Month:</span>
+              <button type="button" data-month="jan" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white transition">Jan (31)</button>
+              <button type="button" data-month="feb" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke transition">Feb (28)</button>
+              <button type="button" data-month="mar" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke transition">Mar (31)</button>
+              <button type="button" data-month="apr" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke transition">Apr (30)</button>
+              <button type="button" data-month="all" class="month-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke transition">All 120</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="planner-search" placeholder="Search topic (e.g. Linked List, NumPy, Matrix)..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+              <select id="planner-focus-filter" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-slate-100 focus:outline-none focus:border-sky-500">
+                <option value="all">All Focus Tracks</option>
+                <option value="C++">C++ (DS) Days</option>
+                <option value="Python">Python (PP) Days</option>
+                <option value="Headstart">Headstart (Jan 1–4)</option>
+                <option value="Project">Projects &amp; AI Labs</option>
+                <option value="Revision">Revision / Exam Mode</option>
+              </select>
+              <select id="planner-status-filter" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-slate-100 focus:outline-none focus:border-sky-500">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending Only</option>
+                <option value="done">Completed Only (4/4)</option>
+              </select>
+            </div>
+            <p id="planner-count-label" class="text-[11px] text-slate-400">Showing 31 days</p>
+          </div>
+
+          <!-- Filtered Days Grid -->
+          <div id="planner-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- ==================== TAB 3: TYPING LAB ==================== -->
+        <section id="tab-typing" class="tab-panel space-y-5">
+          <div class="bg-surface border border-stroke rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Daily Typing Lab (10–15 min Routine)</h2>
+              <p class="text-xs text-slate-400">Fast, accurate typing speeds up C++ (`;`, `{}`, `->`, `::`), Python indentation, and coding rounds.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://monkeytype.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-surface2 hover:bg-slate-700/70 border border-stroke text-xs font-semibold text-amber-300 transition">Open Monkeytype ↗</a>
+              <a href="https://www.keybr.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-surface2 hover:bg-slate-700/70 border border-stroke text-xs font-semibold text-sky-300 transition">Open Keybr ↗</a>
+            </div>
+          </div>
+
+          <!-- Built-in Mini Typing Speed Test -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-white">Quick Coding &amp; AIML Typing Test</h3>
+                <p class="text-xs text-slate-400">Click the text box below and start typing — timer begins on your first keypress.</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-ty-dur="30" class="ty-dur-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">30s</button>
+                <button type="button" data-ty-dur="60" class="ty-dur-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-600 text-white border border-sky-500">60s</button>
+                <button type="button" data-ty-dur="120" class="ty-dur-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">120s</button>
+                <button type="button" id="btn-ty-restart" class="ml-1 px-3 py-1 rounded-lg text-xs font-semibold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-500/30">↻ New Prompt</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="bg-obsidian border border-stroke rounded-xl p-3">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Time Left</p>
+                <p id="ty-live-time" class="text-xl font-extrabold text-white font-mono">60s</p>
+              </div>
+              <div class="bg-obsidian border border-stroke rounded-xl p-3">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Live WPM</p>
+                <p id="ty-live-wpm" class="text-xl font-extrabold text-emerald-400 font-mono">0</p>
+              </div>
+              <div class="bg-obsidian border border-stroke rounded-xl p-3">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400">Accuracy</p>
+                <p id="ty-live-acc" class="text-xl font-extrabold text-sky-400 font-mono">100%</p>
+              </div>
+            </div>
+
+            <div id="ty-display-box" class="bg-obsidian border border-stroke rounded-xl p-4 font-mono text-sm sm:text-base leading-relaxed select-none min-h-[100px] cursor-text"></div>
+
+            <textarea id="ty-input" rows="2" placeholder="Click here and start typing the prompt above..." spellcheck="false" autocomplete="off" autocapitalize="off" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-stroke focus:border-sky-500 focus:outline-none font-mono text-xs sm:text-sm text-white"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p id="ty-status-msg" class="text-xs text-slate-400">Goal for Sem 2: reach 45–60+ WPM with 96%+ accuracy.</p>
+              <button type="button" id="btn-ty-save-score" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                + Save Result to Growth Chart
+              </button>
+            </div>
+          </div>
+
+          <!-- Manual Log Form + WPM SVG Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+              <h3 class="text-sm font-bold text-white">Log Monkeytype / Keybr Score</h3>
+              <div class="space-y-2.5">
+                <div>
+                  <label for="t-date" class="block text-[11px] font-semibold text-slate-400 mb-1">Date</label>
+                  <input type="date" id="t-date" value="2027-01-01" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="t-wpm" class="block text-[11px] font-semibold text-slate-400 mb-1">WPM</label>
+                    <input type="number" id="t-wpm" min="5" max="250" placeholder="38" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+                  </div>
+                  <div>
+                    <label for="t-acc" class="block text-[11px] font-semibold text-slate-400 mb-1">Accuracy %</label>
+                    <input type="number" id="t-acc" min="1" max="100" placeholder="95" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+                  </div>
+                </div>
+                <div>
+                  <label for="t-note" class="block text-[11px] font-semibold text-slate-400 mb-1">Drill / Platform</label>
+                  <input type="text" id="t-note" placeholder="e.g. Monkeytype 60s, Code symbols" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+                </div>
+                <button type="button" id="btn-add-typing" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">+ Add Typing Log</button>
+              </div>
+              <div class="pt-3 border-t border-stroke grid grid-cols-3 gap-2 text-center text-xs">
+                <div><p class="text-[10px] text-slate-500">Avg WPM</p><p id="ty-stat-avg" class="font-bold text-white">0</p></div>
+                <div><p class="text-[10px] text-slate-500">Best WPM</p><p id="ty-stat-best" class="font-bold text-emerald-400">0</p></div>
+                <div><p class="text-[10px] text-slate-500">Avg Acc</p><p id="ty-stat-acc" class="font-bold text-sky-400">0%</p></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-surface border border-stroke rounded-2xl p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">WPM Growth Chart</h3>
+                <span class="text-[11px] text-slate-400">Target line: 50 WPM</span>
+              </div>
+              <div id="wpm-chart-container" class="w-full bg-obsidian border border-stroke rounded-xl p-3 min-h-[210px] flex items-center justify-center"></div>
+              <div id="typing-logs-list" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: GITHUB PROFILE PRO ==================== -->
+        <section id="tab-github" class="tab-panel space-y-5">
+          <div class="bg-surface border border-stroke rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">GitHub Profile Pro</h2>
+              <p class="text-xs text-slate-400">Build a clean, recruiter-ready GitHub profile with a live README builder, pinned repos &amp; clean commits.</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-violet-500/15 border border-violet-500/30 text-center shrink-0">
+              <span class="text-[10px] uppercase tracking-wider text-violet-300 font-semibold block">Readiness Score</span>
+              <span id="gh-score-badge" class="text-lg font-extrabold text-white">0%</span>
+            </div>
+          </div>
+
+          <!-- GitHub Audit Checklist -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3">10-Point Profile Audit Checklist</h3>
+            <div id="gh-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Interactive Profile README Builder -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-white">Interactive Profile README.md Builder</h3>
+                <p class="text-xs text-slate-400">Create a special repo named <code class="text-sky-300">your-username/your-username</code> and paste this README.md inside.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-copy-readme" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition">Copy Markdown</button>
+                <button type="button" id="btn-dl-readme" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-semibold transition">Download README.md</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input type="text" id="rb-name" placeholder="Full Name" value="Your Name" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" id="rb-user" placeholder="GitHub username" value="your-github-username" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" id="rb-uni" placeholder="University" value="Karnavati University (UIT)" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" id="rb-focus" placeholder="Current Focus" value="DSA in C++, Python, &amp; Applied AI" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold text-slate-400 mb-2">Toggle Your Skills:</p>
+              <div id="skill-toggles" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <p class="text-[11px] font-semibold text-slate-400 mb-1.5">Raw Markdown</p>
+                <textarea id="rb-raw" readonly rows="13" class="w-full bg-obsidian border border-stroke rounded-xl p-3 text-[11px] font-mono text-slate-200 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold text-slate-400 mb-1.5">Live Styled Preview</p>
+                <div id="rb-preview" class="md-preview w-full bg-surface2 border border-stroke rounded-xl p-4 h-[250px] overflow-y-auto"></div>
+              </div>
+            </div>
+            <p class="text-[10px] text-amber-300/90">Note: The external GitHub stats card image URL (<code>github-readme-stats.vercel.app</code>) can occasionally rate-limit; verify it renders on your GitHub profile after saving.</p>
+          </div>
+
+          <!-- Project README Template & .gitignore -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">Project Repo README.md Template</h3>
+                <button type="button" data-copy-target="tpl-project-readme" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition">Copy</button>
+              </div>
+              <textarea id="tpl-project-readme" readonly rows="13" class="w-full bg-obsidian border border-stroke rounded-xl p-3 text-[11px] font-mono text-slate-200 focus:outline-none"></textarea>
+            </div>
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">Combined C++ &amp; Python .gitignore</h3>
+                <button type="button" data-copy-target="tpl-gitignore" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition">Copy</button>
+              </div>
+              <textarea id="tpl-gitignore" readonly rows="13" class="w-full bg-obsidian border border-stroke rounded-xl p-3 text-[11px] font-mono text-slate-200 focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Conventional Commits & Daily Git Commands -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-1">Daily Git Workflow &amp; Conventional Commits</h3>
+            <p class="text-xs text-slate-400 mb-3">Click any command to copy it straight to your clipboard.</p>
+            <div id="git-cheatsheet" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: LINKEDIN PROFILE PRO ==================== -->
+        <section id="tab-linkedin" class="tab-panel space-y-5">
+          <div class="bg-surface border border-stroke rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">LinkedIn Profile Pro</h2>
+              <p class="text-xs text-slate-400">Turn your Sem 2 learning into internship visibility with strong headlines, posts &amp; 300-char connection notes.</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-center shrink-0">
+              <span class="text-[10px] uppercase tracking-wider text-cyan-300 font-semibold block">Readiness Score</span>
+              <span id="li-score-badge" class="text-lg font-extrabold text-white">0%</span>
+            </div>
+          </div>
+
+          <!-- LinkedIn Checklist -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3">10-Point Profile Audit Checklist</h3>
+            <div id="li-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Customizer Inputs -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-white">Personalize Headlines, About &amp; Post Templates</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input type="text" id="li-name" placeholder="Your Name" value="Your Name" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" id="li-uni" placeholder="University" value="Karnavati University (UIT)" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" id="li-project" placeholder="Latest Project" value="Student Grade Analyzer in Python" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+              <input type="text" id="li-goal" placeholder="Career Goal" value="AI/ML Engineering Internships" class="px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-white focus:outline-none focus:border-sky-500" />
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">3 Ready-to-Use Headlines</h4>
+              <div id="li-headlines" class="space-y-2"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider">About (Summary) Section</h4>
+                <button type="button" data-copy-target="li-about-box" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition">Copy About</button>
+              </div>
+              <textarea id="li-about-box" readonly rows="8" class="w-full bg-obsidian border border-stroke rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-2">Weekly Build-in-Public Post Templates</h4>
+              <div id="li-posts" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+
+          <!-- 300-Character Connection Request Notes -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-white">300-Character Connection Request Notes</h3>
+                <p class="text-xs text-slate-400">LinkedIn limits invites to 300 chars — edit below and watch the live counter.</p>
+              </div>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold">Open LinkedIn ↗</a>
+            </div>
+            <div id="li-conn-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Banner & Do's/Don'ts -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">Canva Banner Guide (1584 × 396 px)</h3>
+                <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-violet-500/15 text-violet-300 text-xs font-semibold">Open Canva ↗</a>
+              </div>
+              <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                <li><strong>Canvas size:</strong> Exact <code class="text-sky-300">1584 × 396 px</code> (avoid low-res screenshots).</li>
+                <li><strong>Safe zone:</strong> Leave the bottom-left empty — your profile photo overlaps that corner on mobile &amp; desktop.</li>
+                <li><strong>Text layout (right side):</strong> Big line: <em>"B.Tech AIML &amp; GenAI | Python · C++ DSA"</em> · Small line: <em>"Building &amp; Learning in Public · github.com/your-id"</em>.</li>
+                <li><strong>Colors:</strong> Dark navy/slate gradient (<code class="text-sky-300">#0b1020 → #1e293b</code>) with one sky-blue or emerald accent.</li>
+              </ul>
+            </div>
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-2.5">
+              <h3 class="text-sm font-bold text-white">Student Profile Do&apos;s &amp; Don&apos;ts</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3 space-y-1">
+                  <p class="font-bold text-emerald-300">✅ DO</p>
+                  <p class="text-slate-300">• Use a smiling, well-lit plain background headshot.</p>
+                  <p class="text-slate-300">• Pin GitHub repos &amp; certificates in <strong>Featured</strong>.</p>
+                  <p class="text-slate-300">• Post 1 real learning summary or mini-project every 1–2 weeks.</p>
+                </div>
+                <div class="bg-rose-500/10 border border-rose-500/25 rounded-xl p-3 space-y-1">
+                  <p class="font-bold text-rose-300">❌ DON&apos;T</p>
+                  <p class="text-slate-300">• Don&apos;t use "Aspiring Future Billionaire / Hardworking Student".</p>
+                  <p class="text-slate-300">• Don&apos;t repost random quotes or spam tags without context.</p>
+                  <p class="text-slate-300">• Don&apos;t send blank invites to seniors or recruiters.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 6: SETUP & VS CODE ==================== -->
+        <section id="tab-setup" class="tab-panel space-y-5">
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <h2 class="text-lg font-extrabold text-white">Laptop Setup, Downloads &amp; VS Code Guide</h2>
+            <p class="text-xs text-slate-400">Complete this on Jan 1 (Day 1) so C++ (DS), Python (PP), Web (IWP), and GitHub run smoothly all semester.</p>
+          </div>
+
+          <!-- Software Download Links -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-3">1. Essential Downloads (Official Links)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">VS Code</span><span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">Editor</span></div>
+                  <p class="text-xs text-slate-400 mt-1">Main editor for C++ (DS), Python, and IWP HTML/CSS/JS.</p>
+                </div>
+                <span class="text-xs font-semibold text-sky-400">Download Official ↗</span>
+              </a>
+              <a href="https://www.msys2.org/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">MSYS2 (MinGW-w64)</span><span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">C++ g++</span></div>
+                  <p class="text-xs text-slate-400 mt-1">Modern GCC/g++ compiler for C++ STL (`vector`, `map`). Skip Turbo C++!</p>
+                </div>
+                <span class="text-xs font-semibold text-sky-400">Download Official ↗</span>
+              </a>
+              <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">Python 3.x</span><span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Tick PATH!</span></div>
+                  <p class="text-xs text-slate-400 mt-1">During install, MUST tick <strong>"Add Python to PATH"</strong> checkbox at the bottom.</p>
+                </div>
+                <span class="text-xs font-semibold text-emerald-400">Download Official ↗</span>
+              </a>
+              <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">Google Colab</span><span class="text-[10px] px-2 py-0.5 rounded bg-violet-500/15 text-violet-300">Cloud GPU</span></div>
+                  <p class="text-xs text-slate-400 mt-1">Zero-install browser notebooks for Python, NumPy, Pandas &amp; Applied AI.</p>
+                </div>
+                <span class="text-xs font-semibold text-violet-400">Launch Colab ↗</span>
+              </a>
+              <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">Git</span><span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Version Ctrl</span></div>
+                  <p class="text-xs text-slate-400 mt-1">Required to push your daily C++ &amp; Python code from VS Code to GitHub.</p>
+                </div>
+                <span class="text-xs font-semibold text-amber-400">Download Official ↗</span>
+              </a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">GitHub Account</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-500/20 text-slate-300">Portfolio</span></div>
+                  <p class="text-xs text-slate-400 mt-1">Also claim <strong>GitHub Student Developer Pack</strong> with your university email.</p>
+                </div>
+                <span class="text-xs font-semibold text-slate-300">Open GitHub ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- VS Code Extensions Checklist -->
+          <div class="bg-surface border border-stroke rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white">2. Must-Install VS Code Extensions Checklist</h3>
+              <span id="ext-count-badge" class="text-xs font-semibold text-sky-400">0/8</span>
+            </div>
+            <div id="setup-extensions" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Verify Commands + settings.json -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">3. Verify &amp; First-Time Git Config Commands</h3>
+                <button type="button" data-copy-target="tpl-verify-cmds" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition">Copy</button>
+              </div>
+              <textarea id="tpl-verify-cmds" readonly rows="10" class="w-full bg-obsidian border border-stroke rounded-xl p-3 text-[11px] font-mono text-emerald-300 focus:outline-none"></textarea>
+            </div>
+            <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white">4. Recommended VS Code settings.json</h3>
+                <button type="button" data-copy-target="tpl-vscode-json" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition">Copy</button>
+              </div>
+              <textarea id="tpl-vscode-json" readonly rows="10" class="w-full bg-obsidian border border-stroke rounded-xl p-3 text-[11px] font-mono text-sky-300 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 7: YOUTUBE & RESOURCES ==================== -->
+        <section id="tab-resources" class="tab-panel space-y-5">
+          <div class="bg-surface border border-stroke rounded-2xl p-5 space-y-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">YouTube Channels &amp; Practice Platforms</h2>
+              <p class="text-xs text-slate-400">Hand-picked best free Hindi &amp; English channels synced with your Sem 2 subjects.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-res-filter="All" class="res-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white">All</button>
+              <button type="button" data-res-filter="Core AIML" class="res-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">Core AIML</button>
+              <button type="button" data-res-filter="Practice" class="res-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">Coding Practice</button>
+              <button type="button" data-res-filter="Medium" class="res-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">Medium (IWP/Git)</button>
+              <button type="button" data-res-filter="Daily Habit" class="res-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">Daily Habit</button>
+              <button type="button" data-res-filter="CGPA Only" class="res-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface2 text-slate-300 border border-stroke">CGPA Only</button>
+            </div>
+          </div>
+          <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (Never uses browser confirm/alert) -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-surface border border-stroke rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-2xl">
+      <h3 id="reset-modal-title" class="text-base font-extrabold text-white">Reset all saved progress?</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">This will clear all checked daily tasks, notes, typing logs, GitHub/LinkedIn checklists, and subject statuses. Export a JSON backup first if you want to keep a copy.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btn-reset-cancel" class="px-4 py-2 rounded-xl bg-surface2 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">Cancel</button>
+        <button type="button" id="btn-reset-confirm" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="bg-surface2 border border-sky-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. SAFE CONSTANTS & TEMPLATES (Zero raw triple-backticks)
+      // ============================================================
+      var STORAGE_KEY = 'sem2_aiml_hub_pro_v3';
+      var FENCE = '\x60\x60\x60';
+      var BT = '\x60';
+
+      var SUBJECTS = [
+        { code: '26UTU02001', name: 'Data Structures Using C++', short: 'DS', ltpc: '3-0-1-4', credits: 4, hours: 5, faculty: 'Kuldeep Sharma (KS) / Arvind Singh (ARS)', tier: 'Core AIML', note: 'Top priority for coding rounds, internships & placements.' },
+        { code: '26UTU02002', name: 'Python Programming', short: 'PP', ltpc: '2-0-1-3', credits: 3, hours: 4, faculty: 'Bhaumik Patel (BP) / Sakshi Thakur (SAT)', tier: 'Core AIML', note: 'Core language for NumPy, Pandas, ML, DL & GenAI.' },
+        { code: '26UTU02003', name: 'Applied AI', short: 'AAI', ltpc: '2-0-1-3', credits: 3, hours: 4, faculty: 'Shivam Tiwari (ST) / Khyati Kariya', tier: 'Core AIML', note: 'Direct specialization base for AI & Generative AI.' },
+        { code: '26UTU02204', name: 'Engineering Mathematics II', short: 'EM-II', ltpc: '3-1-0-4', credits: 4, hours: 4, faculty: 'Dr. Yogini Vashi (D. YV)', tier: 'Core AIML', note: 'High-credit math behind calculus, matrices & ML algorithms.' },
+        { code: '26UTU11207', name: 'Introduction to Web Programming', short: 'IWP', ltpc: '2-0-1-3', credits: 3, hours: 4, faculty: 'Shruti Derbar (SD) / Dr. Yogita Kaushik', tier: 'Medium', note: 'Useful to deploy AI models & build live portfolio apps.' },
+        { code: '26UTU11208', name: 'Engineering Design & Workshop Practice', short: 'EDG', ltpc: '2-0-1-3', credits: 3, hours: 4, faculty: 'Dr. Alok Behera (D. AB)', tier: 'CGPA Only', note: 'General engineering requirement — keep labs & files timely.' },
+        { code: '26UTU02506', name: 'Indian Knowledge System (MOOC)', short: 'IKS_MOOC', ltpc: '1-0-0-2', credits: 2, hours: 1, faculty: 'Dr. Awniya Kumar (D. AK)', tier: 'CGPA Only', note: 'Easy 2 credits — complete weekly quizzes on time.' }
+      ];
+
+      var GH_CHECKLIST = [
+        { id: 'gh1', title: 'Clean username & real profile photo', desc: 'Use a simple professional username and clear headshot.' },
+        { id: 'gh2', title: 'Short AIML Bio + University & Location', desc: 'Mention B.Tech AIML (GenAI), Python/C++, Gandhinagar.' },
+        { id: 'gh3', title: 'Special Profile README.md live', desc: 'Repo named exact-username/exact-username with skills & intro.' },
+        { id: 'gh4', title: 'LinkedIn & Portfolio links added', desc: 'Fill social links in Edit Profile so recruiters can click through.' },
+        { id: 'gh5', title: 'DS-in-CPP structured practice repo', desc: 'Folders by topic: 01_Arrays, 02_Pointers, 03_LinkedList...' },
+        { id: 'gh6', title: 'Python-AIML-Journey repo created', desc: 'Keep weekly Python, NumPy, Pandas & AAI notebooks organized.' },
+        { id: 'gh7', title: 'Pinned 3–6 best repositories', desc: 'Pin clean repos with real descriptions, never empty tests.' },
+        { id: 'gh8', title: 'Every pinned repo has a README.md', desc: 'Include Problem, Tech Stack, How to Run & output screenshot.' },
+        { id: 'gh9', title: 'Combined .gitignore used in every repo', desc: 'Never commit *.exe, __pycache__, .env, or large CSV dumps.' },
+        { id: 'gh10', title: 'Consistent green contribution graph', desc: 'Push small meaningful Conventional Commits 3–5 times/week.' }
+      ];
+
+      var LI_CHECKLIST = [
+        { id: 'li1', title: 'Clear well-lit profile headshot', desc: 'Smile, neutral background, face fills ~60% of frame.' },
+        { id: 'li2', title: 'Custom Canva banner (1584 × 396 px)', desc: 'Show B.Tech AIML | Python · C++ DSA | GitHub link on right.' },
+        { id: 'li3', title: 'Keyword-rich Headline (not just "Student")', desc: 'Include AIML, GenAI, C++ DSA, Python, and University.' },
+        { id: 'li4', title: 'Custom LinkedIn URL claimed', desc: 'Change linkedin.com/in/name-98234x to linkedin.com/in/yourname.' },
+        { id: 'li5', title: 'Strong 3-paragraph About summary', desc: 'Who you are, what you are building now, and how to connect.' },
+        { id: 'li6', title: 'Education section filled completely', desc: 'Karnavati University (UIT), 2026–2030, Sem 2 coursework.' },
+        { id: 'li7', title: 'Featured section populated', desc: 'Add GitHub profile link, top project demo & verified certificates.' },
+        { id: 'li8', title: 'Top 8–10 relevant Skills added', desc: 'Python, C++, Data Structures, Git, GitHub, SQL, HTML/CSS, AI.' },
+        { id: 'li9', title: '50+ targeted quality connections', desc: 'Peers, UIT seniors, faculty, and AIML builders using custom notes.' },
+        { id: 'li10', title: 'At least 2 "Build in Public" posts live', desc: 'Share your Python/C++ mini-projects & genuine learnings.' }
+      ];
+
+      var ALL_SKILLS = ['Python', 'C++', 'Data Structures', 'NumPy', 'Pandas', 'Scikit-learn', 'Git', 'GitHub', 'HTML5', 'CSS3', 'JavaScript', 'VS Code', 'Google Colab', 'Generative AI'];
+
+      var SETUP_EXTENSIONS = [
+        { id: 'ext1', name: 'C/C++ (Microsoft)', publisher: 'ms-vscode.cpptools', use: 'IntelliSense, debugging & syntax for C++ DS.' },
+        { id: 'ext2', name: 'Code Runner', publisher: 'formulahendry.code-runner', use: '1-click run for .cpp and .py files inside VS Code.' },
+        { id: 'ext3', name: 'Python (Microsoft)', publisher: 'ms-python.python', use: 'Run, lint, debug & manage virtual environments.' },
+        { id: 'ext4', name: 'Pylance', publisher: 'ms-python.vscode-pylance', use: 'Fast autocomplete & type hints for Python.' },
+        { id: 'ext5', name: 'Jupyter', publisher: 'ms-toolsai.jupyter', use: 'Open .ipynb notebooks locally inside VS Code.' },
+        { id: 'ext6', name: 'GitLens', publisher: 'eamodio.gitlens', use: 'Visual commit history & branch insight.' },
+        { id: 'ext7', name: 'Live Server', publisher: 'ritwickdey.liveserver', use: 'Instant auto-refresh for IWP HTML/CSS/JS.' },
+        { id: 'ext8', name: 'Error Lens', publisher: 'usernamehw.errorlens', use: 'Shows compiler/syntax errors inline right away.' }
+      ];
+
+      var GIT_CHEATSHEET = [
+        { label: 'Check repo status', cmd: 'git status' },
+        { label: 'Stage all modified files', cmd: 'git add .' },
+        { label: 'Feature commit (new code)', cmd: 'git commit -m "feat: add binary search in C++"' },
+        { label: 'Fix commit (bug solved)', cmd: 'git commit -m "fix: handle empty linked list edge case"' },
+        { label: 'Docs commit (README/notes)', cmd: 'git commit -m "docs: add NumPy basics notebook summary"' },
+        { label: 'Refactor commit (cleaner code)', cmd: 'git commit -m "refactor: optimize two-pointer array reverse"' },
+        { label: 'Push to GitHub main branch', cmd: 'git push -u origin main' },
+        { label: 'Pull latest changes first', cmd: 'git pull origin main' }
+      ];
+
+      var RESOURCES = [
+        { name: 'Apna College — C++ DSA', cat: 'Core AIML', desc: 'Best beginner-friendly structured C++ & DSA series covering arrays, pointers, linked lists, stacks, trees.', url: 'https://www.youtube.com/results?search_query=Apna+College+C%2B%2B+DSA+playlist', tag: 'DS (C++)' },
+        { name: 'take U forward (Striver)', cat: 'Core AIML', desc: 'Industry-gold C++ STL one-shot, A2Z DSA sheet & interview-grade dry runs.', url: 'https://www.youtube.com/@takeUforward', tag: 'DS & STL' },
+        { name: 'CodeHelp — Love Babbar', cat: 'Core AIML', desc: 'Deep conceptual explanations & memory diagrams for pointers, recursion & trees.', url: 'https://www.youtube.com/@CodeHelp', tag: 'DS Deep Dive' },
+        { name: 'CodeWithHarry — Python', cat: 'Core AIML', desc: 'Super clear Hindi tutorials for VS Code + MinGW setup and 100 Days of Python.', url: 'https://www.youtube.com/@CodeWithHarry', tag: 'PP & Setup' },
+        { name: 'CampusX — AIML & GenAI', cat: 'Core AIML', desc: 'Best Hindi channel for NumPy, Pandas, Scikit-learn, ML math & Generative AI.', url: 'https://www.youtube.com/@campusx-official', tag: 'AAI & ML' },
+        { name: 'Dr. Gajendra Purohit', cat: 'Core AIML', desc: 'Clear exam-ready lectures for Matrices, Eigenvalues, ODEs & Engineering Maths II.', url: 'https://www.youtube.com/@gajendrapurohit', tag: 'EM-II' },
+        { name: '3Blue1Brown', cat: 'Core AIML', desc: 'Stunning visual intuition for Linear Algebra, Calculus & Neural Networks.', url: 'https://www.youtube.com/@3blue1brown', tag: 'Visual Math' },
+        { name: 'freeCodeCamp.org', cat: 'Core AIML', desc: 'Complete English crash courses for Git, GitHub, Python, Web & Machine Learning.', url: 'https://www.youtube.com/@freecodecamp', tag: 'Full Courses' },
+        { name: 'LeetCode', cat: 'Practice', desc: 'Start with Easy Arrays, Strings, Stack & Linked List problems every Friday.', url: 'https://leetcode.com/problemset/', tag: 'DSA Coding' },
+        { name: 'GeeksforGeeks', cat: 'Practice', desc: 'Great C++ & Python dry-run articles, complexity notes & exam revision.', url: 'https://www.geeksforgeeks.org/', tag: 'Docs & Labs' },
+        { name: 'Kaggle', cat: 'Practice', desc: 'Free datasets, notebooks & bite-sized Pandas/ML micro-courses for projects.', url: 'https://www.kaggle.com/learn', tag: 'Datasets' },
+        { name: 'Monkeytype', cat: 'Daily Habit', desc: 'Clean daily 10-min speed & rhythm typing (try English + C++/Python mode).', url: 'https://monkeytype.com/', tag: 'Typing Speed' },
+        { name: 'Keybr', cat: 'Daily Habit', desc: 'Smart finger-placement trainer to eliminate weak keys before chasing WPM.', url: 'https://www.keybr.com/', tag: 'Accuracy' },
+        { name: 'MDN Web Docs (HTML/CSS/JS)', cat: 'Medium', desc: 'Official reference for IWP labs & building clean portfolio project frontends.', url: 'https://developer.mozilla.org/', tag: 'IWP' },
+        { name: 'Canva (Banner Maker)', cat: 'Medium', desc: 'Design your 1584 × 396 px LinkedIn banner and project README cover images.', url: 'https://www.canva.com/', tag: 'Branding' },
+        { name: 'Engineering Graphics Basics', cat: 'CGPA Only', desc: 'Quick revision for EDG projections, workshop safety & lab sheet drafting.', url: 'https://www.youtube.com/results?search_query=engineering+drawing+orthographic+projection+basics', tag: 'EDG' },
+        { name: 'Indian Knowledge System (MOOC)', cat: 'CGPA Only', desc: 'Quick lecture summaries to stay ahead on weekly quizzes & assignments.', url: 'https://www.youtube.com/results?search_query=indian+knowledge+system+btech+important+questions', tag: 'IKS_MOOC' }
+      ];
+
+      var TYPING_PROMPTS = [
+        'vector<int> nums = {2, 7, 11, 15}; for (int i = 0; i < nums.size(); i++) { cout << nums[i] << endl; }',
+        'def count_words(text): freq = {}; [freq.__setitem__(w, freq.get(w, 0) + 1) for w in text.split()]; return freq',
+        'Machine learning models rely on clean linear algebra, calculus gradients, and consistent Python experimentation every single week.',
+        'git add . && git commit -m "feat: implement stack using linked list in C++" && git push origin main',
+        'import numpy as np; import pandas as pd; df = pd.read_csv("students.csv"); print(df.describe())',
+        'Pointers store memory addresses; mastering & and * makes linked lists, binary trees, and dynamic memory effortless in C++.'
+      ];
+
+      var PROJECT_README_TPL =
+        '# Project Title\n\n' +
+        'One-line summary of what this C++ / Python AI project solves.\n\n' +
+        '## Problem Statement\n' +
+        'Briefly describe the real-world problem or lab task this project addresses.\n\n' +
+        '## Tech Stack\n' +
+        '- C++ / Python 3.x\n' +
+        '- NumPy, Pandas, Scikit-learn (if applicable)\n\n' +
+        '## Features\n' +
+        '- Feature 1\n' +
+        '- Feature 2\n' +
+        '- Feature 3\n\n' +
+        '## How to Run\n' +
+        FENCE + 'bash\n' +
+        'git clone https://github.com/your-username/your-repo-name.git\n' +
+        'cd your-repo-name\n' +
+        '# For Python:\n' +
+        'python main.py\n' +
+        '# For C++:\n' +
+        'g++ main.cpp -o app && ./app\n' +
+        FENCE + '\n\n' +
+        '## Output / Screenshot\n' +
+        '![Demo Screenshot](docs/screenshot.png)\n\n' +
+        '## Key Learnings\n' +
+        '- Data structure, algorithm, or AI concept you mastered.\n';
+
+      var GITIGNORE_TPL =
+        '# --- C++ Build Outputs ---\n' +
+        '*.exe\n*.out\n*.app\n*.o\n*.obj\n*.dSYM/\nbuild/\nbin/\n\n' +
+        '# --- Python Cache & Environments ---\n' +
+        '__pycache__/\n*.py[cod]\n.venv/\nvenv/\nenv/\n.ipynb_checkpoints/\n\n' +
+        '# --- Secrets & Heavy Data ---\n' +
+        '.env\n*.key\n*.pem\ndata/raw/\n*.zip\n\n' +
+        '# --- Editor / OS Junk ---\n' +
+        '.vscode/\n.idea/\n.DS_Store\nThumbs.db\n';
+
+      var VERIFY_CMDS_TPL =
+        '# 1. Verify C++ compiler, Python & Git\n' +
+        'g++ --version\n' +
+        'python --version\n' +
+        'git --version\n\n' +
+        '# 2. Configure Git once (use your GitHub email!)\n' +
+        'git config --global user.name "Your Full Name"\n' +
+        'git config --global user.email "you@example.com"\n' +
+        'git config --global init.defaultBranch main\n\n' +
+        '# 3. Check your config\n' +
+        'git config --list\n';
+
+      var VSCODE_JSON_TPL =
+        '{\n' +
+        '  "editor.fontSize": 14,\n' +
+        '  "editor.tabSize": 4,\n' +
+        '  "editor.formatOnSave": true,\n' +
+        '  "editor.minimap.enabled": false,\n' +
+        '  "files.autoSave": "afterDelay",\n' +
+        '  "code-runner.runInTerminal": true,\n' +
+        '  "code-runner.saveFileBeforeRun": true,\n' +
+        '  "python.defaultInterpreterPath": "python"\n' +
+        '}\n';
+
+      // ============================================================
+      // 2. GENERATE EXACT 120 DAYS (Fri Jan 1 – Fri Apr 30, 2027)
+      //    Every day & every task includes step-by-step How-To guides
+      // ============================================================
+      function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+      function slugifyTopic(text) {
+        var clean = String(text || 'practice')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]+/g, ' ')
+          .trim()
+          .replace(/\s+/g, '_');
+        if (!clean) return 'practice';
+        return clean.length > 28 ? clean.slice(0, 28).replace(/_+$/, '') : clean;
+      }
+
+      function safeCommitLabel(text) {
+        return String(text || 'daily practice')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]+/g, ' ')
+          .trim()
+          .replace(/\s+/g, ' ')
+          .slice(0, 38);
+      }
+
+      function buildTypingSteps(drillIdx) {
+        var drills = [
+          [
+            'Open keybr.com (or Typing Lab tab above) and sit straight with wrists slightly lifted.',
+            'Place left fingers on A-S-D-F and right fingers on J-K-L-; (thumbs rest on Spacebar).',
+            'Type continuously for 10 min — do NOT look down at the keyboard. Prioritize 96%+ accuracy over speed.',
+            'Note the keys Keybr marks red and slow down only on those keys, then log your score in Typing Lab.'
+          ],
+          [
+            'Open monkeytype.com -> choose "time 60" and "english" mode.',
+            'Do a 30-second finger stretch & shake hands gently before your first test.',
+            'Complete 4–5 rounds of 60s tests (pause 15s between rounds) trying to keep a smooth rhythm.',
+            'Save your best WPM & Accuracy inside the Typing Lab tab to watch your SVG growth chart.'
+          ],
+          [
+            'Open Typing Lab tab above (or monkeytype.com -> press Esc -> "language" -> pick "code c++" or "code python").',
+            'Practice reaching pinkie keys cleanly: { }, [ ], ( ), ;, :, =, <, >, and -> without looking down.',
+            'Complete 3–4 rounds (total 15 min) focusing on fixing typo habits on brackets and semicolons.',
+            'Check which symbol slowed you down most and write it once in today’s Daily Notes.'
+          ],
+          [
+            'Open VS Code or Typing Lab tab and pick a Python prompt containing def, return, colons, and slicing.',
+            'Type the snippet cleanly without relying on autocomplete — focus on exact 4-space indentation feel.',
+            'Keep backspace usage low: slow down 10% whenever you make 2 errors in a row.',
+            'Finish 10 min and log your average WPM & accuracy inside the Typing Lab tab.'
+          ],
+          [
+            'Open monkeytype.com -> press Esc -> turn ON "numbers" + "punctuation" for 12 min.',
+            'Practice the top number row (0–9) and math/logic operators (+, -, *, /, ==, !=, <=, >=) calmly.',
+            'If a number misses twice, pause and re-check which finger owns it (don’t rush with index finger).',
+            'Save your final score in Typing Lab before starting your core coding block.'
+          ],
+          [
+            'Run 1 relaxed 60s warm-up test on monkeytype.com (don’t chase speed on round 1).',
+            'Now run 3 timed 60s speed-burst tests back-to-back trying to beat last week’s peak WPM.',
+            'Check your accuracy: if it dropped below 93%, do 1 slow recovery test aiming for 98%.',
+            'Log your highest valid score (95%+ accuracy) inside the Typing Lab tab.'
+          ],
+          [
+            'Open keybr.com and review your "Profile / Stats" page to spot your 3 slowest/weakest letters.',
+            'Check posture: monitor at eye level, elbows at ~90°, feet flat, shoulders relaxed.',
+            'Type smoothly for 10 min without rushing — keep this Sunday session light to build muscle memory.',
+            'Write this week’s typing progress (start WPM → current WPM) in your Daily Notes.'
+          ]
+        ];
+        return drills[drillIdx % drills.length];
+      }
+
+      function buildCoreSteps(monthNum, track, topic, dayNum) {
+        var fileSlug = slugifyTopic(topic);
+        var cleanTopic = topic || 'today topic';
+
+        if (track === 'C++') {
+          return [
+            'Learn (20 min): Click the YouTube button below and watch the concept for "' + cleanTopic + '" at 1.25x. Pause when logic clicks — do NOT copy-paste code.',
+            'Paper Dry Run (15 min): Draw a tiny example (4–5 numbers or nodes) on a notebook and trace every pointer/index change by hand first.',
+            {
+              text: 'Create a new file inside your DS-in-CPP folder and type the solution from scratch in VS Code:',
+              cmd: 'DS-in-CPP/d' + pad2(dayNum) + '_' + fileSlug + '.cpp'
+            },
+            'Test 3 cases using Code Runner: normal input, smallest/empty input (edge case), and duplicate/negative input. Fix compiler errors by reading the FIRST error line.',
+            'Add 2 comment lines at the top of the file: Time Complexity O(?) and Space Complexity O(?), plus 1 sentence explaining the trick.'
+          ];
+        }
+
+        if (track === 'Python') {
+          var isNotebook = monthNum >= 2 && cleanTopic.toLowerCase().indexOf('oop') === -1 && cleanTopic.toLowerCase().indexOf('csv & json') === -1;
+          var targetFile = isNotebook
+            ? 'Python-AIML-Journey/d' + pad2(dayNum) + '_' + fileSlug + '.ipynb'
+            : 'Python-AIML-Journey/d' + pad2(dayNum) + '_' + fileSlug + '.py';
+          return [
+            'Watch & Note (20 min): Click the YouTube button below for "' + cleanTopic + '". Write down the 2–3 main functions/syntax rules in your own words.',
+            {
+              text: (isNotebook ? 'Open Google Colab (colab.research.google.com) or VS Code Jupyter and create:' : 'Open VS Code inside Python-AIML-Journey and create:'),
+              cmd: targetFile
+            },
+            'Hands-On Code (35 min): Run 2–3 small experiments using "' + cleanTopic + '" without looking at the video. Change inputs intentionally to see what happens.',
+            'Debug Smartly (10 min): When an error happens, read the BOTTOM line of the Python traceback first (that tells the exact error type & cause).',
+            'Clean up the file with short comments (or a 2-line Markdown cell in Colab) summarizing what you learned.'
+          ];
+        }
+
+        if (track === 'Project') {
+          if (monthNum === 1) {
+            return [
+              'Pick 1 tiny CLI project (e.g., Student Marks Analyzer, Quiz App, or Expense Tracker) that uses loops, lists & dicts.',
+              'Write the plan in 4 bullet lines first: Input → Processing → Output → Edge cases (wrong menu choice, empty input).',
+              'Code it cleanly inside Python-AIML-Journey/mini_project_01/main.py — break logic into small def functions + add try/except for invalid numbers.',
+              'Run 3 full test flows and fix any crashes. Take 1 screenshot of the working terminal output and save as docs/screenshot.png.',
+              'Copy the Project README template from the GitHub Profile Pro tab, fill it in, and push the project folder to GitHub.'
+            ];
+          }
+          if (monthNum === 2) {
+            return [
+              'Download 1 clean small CSV dataset from kaggle.com (under 5 MB — e.g., Student Scores, Titanic, or Sales Data).',
+              'Create a Colab notebook: Python-AIML-Journey/project_01_eda.ipynb. Load CSV with pd.read_csv() and inspect .head(), .info(), .isnull().sum().',
+              'Clean missing values (dropna/fillna) and write 3 clear questions to answer with groupby() & filtering.',
+              'Plot at least 2 labeled charts (bar/line/scatter) with Matplotlib (title, xlabel, ylabel) and export/screenshot them.',
+              'Add a summary markdown cell ("3 Key Insights"), download .ipynb, add a short README.md, and upload to GitHub.'
+            ];
+          }
+          return [
+            'Define a crisp Mini AI project scope: dataset/API → model or prompt workflow → measurable result (e.g., accuracy/MAE or clean output).',
+            'Build in Python/Colab with clean cells: 1) Load & Clean, 2) Split Train/Test, 3) Train Baseline Model, 4) Evaluate (Confusion Matrix / R2).',
+            'Wrap your demo so anyone can try it easily (simple CLI menu, Colab form, or small HTML frontend using IWP basics).',
+            'Save 1 clean output screenshot or short demo GIF inside docs/ and add exact "How to Run" steps in README.md.',
+            'Push to a dedicated public GitHub repo and pin it on your GitHub profile + prepare a LinkedIn showcase post.'
+          ];
+        }
+
+        // Revision & Month 4 Exam Mode
+        if (monthNum === 4) {
+          var low = cleanTopic.toLowerCase();
+          if (low.indexOf('em-ii') !== -1) {
+            return [
+              'Pick 5–6 Previous Year Questions (PYQs) or textbook problems matching: "' + cleanTopic + '".',
+              'Solve them completely BY HAND on paper (no calculator shortcuts or peeking at solutions first).',
+              'Check each step against class notes — circle sign mistakes, missing constants (+C), or forgotten formula conditions.',
+              'Add the 1 trickiest problem pattern to your A4 EM-II formula/revision sheet for night-before-exam review.'
+            ];
+          }
+          if (low.indexOf('edg') !== -1) {
+            return [
+              'Collect all pending EDG drawing sheets, CAD prints, or workshop practical jobs and check the submission list.',
+              'Verify every sheet has proper border, title block, dimension lines, arrows, and your name/roll number.',
+              'Revise the top 5 standard viva definitions/tools for EDG (projections, scales, workshop safety).',
+              'Pack sheets cleanly in your folder so you don’t lose marks over messy submissions.'
+            ];
+          }
+          if (low.indexOf('iks') !== -1) {
+            return [
+              'Open your IKS_MOOC portal and check the progress bar for any unwatched lectures or pending graded quizzes.',
+              'Watch pending videos at 1.5x speed while jotting down 3–4 bullet keywords per module (names, texts, concepts).',
+              'Attempt weekly quizzes carefully before the deadline — double-check MCQs before clicking final submit.',
+              'Take a screenshot of submitted scores so your 2 free credits are 100% locked in.'
+            ];
+          }
+          if (low.indexOf('mock') !== -1) {
+            return [
+              'Set a strict 60-minute timer on your phone, keep it on Do Not Disturb, and close YouTube/ChatGPT.',
+              'Pick 3 unseen problems/questions (1 Easy + 2 Medium) matching your Sem 2 DS or PP lab syllabus.',
+              'Write full runnable code (or paper pseudocode for theory exam) and trace 1 sample input by hand before running.',
+              'After timer ends, review mistakes calmly and add every weak topic into tomorrow’s revision note.'
+            ];
+          }
+          if (low.indexOf('showcase') !== -1) {
+            return [
+              'Open github.com/your-username -> verify your top 3–6 pinned repos all have README.md, screenshots, and clean .gitignore.',
+              'Open LinkedIn -> check your Featured section has your GitHub profile link + your 2 best Sem 2 projects.',
+              'Update your Profile README.md using the GitHub Profile Pro tab to reflect everything learned in Sem 2.',
+              'Write down 3 concrete Sem 3 goals (e.g., 100 LeetCode problems, Deep Learning basics, 1 hackathon).'
+            ];
+          }
+          return [
+            'Target focus: "' + cleanTopic + '". Gather class notes, lab manual programs, and past question papers on one desk.',
+            'Summarize the top 5 exam-likely algorithms/concepts onto 1 crisp sheet of paper (flow + pseudocode + complexity).',
+            'Practice 2 full derivations or coding programs from memory without peeking at notes.',
+            'Mark any doubtful topic in Daily Notes to ask faculty or classmates during morning shift.'
+          ];
+        }
+
+        // Sunday weekly revision (Months 1–3)
+        return [
+          'Scroll back through the last 6 days in this planner and spot the 2 tasks where you felt most stuck or used hints.',
+          'Open blank .cpp / .py files (close old solutions & YouTube) and re-code both from memory.',
+          'Update your error log / EM-II formula sheet with 2 mistakes you want to never repeat next week.',
+          'Take 10 minutes to clean up messy filenames on your laptop so next Monday starts fresh.'
+        ];
+      }
+
+      function buildSecondarySteps(dow) {
+        if (dow === 1) {
+          return [
+            'Open today’s IWP folder in VS Code and practice 1 small HTML/CSS element from class using Live Server (right-click -> Open with Live Server).',
+            'Review today’s EDG lecture notes for 10–15 min — check if any drawing sheet or workshop task was assigned.',
+            'Write any upcoming submission deadline in today’s Daily Notes box so nothing slips.'
+          ];
+        }
+        if (dow === 2) {
+          return [
+            'Open today’s EM-II lecture notes (Dr. Yogini Vashi) and write the core formula/method at the top of your rough page.',
+            'Solve 6 practice problems by hand (start with 2 easy solved examples covered, then 4 unsolved exercise questions).',
+            'Circle the exact step where you got stuck — rewatch Dr. Gajendra Purohit for that 1 sub-topic only.'
+          ];
+        }
+        if (dow === 3) {
+          return [
+            'Open the C++ programs from today’s college DS-L lab and re-type them cleanly in VS Code with proper indentation.',
+            'Test each lab program with 2 tricky inputs (e.g., 0, negative number, or boundary index) to catch bugs early.',
+            'Spend 15 min re-writing today’s EM-II derivation step-by-step on rough paper without looking at the board photo.'
+          ];
+        }
+        if (dow === 4) {
+          return [
+            'Read today’s Applied AI lecture headings and write 3 bullet takeaways + 1 real-life example (e.g., Netflix, spam filter, ChatGPT).',
+            'Open Friday’s PP-L & AAI-L lab manual/problem list and glance at the tasks coming tomorrow.',
+            'Create empty starter files (lab_pp.py / Colab notebook) now so you breeze through Friday morning labs.'
+          ];
+        }
+        if (dow === 5) {
+          return [
+            'Go to leetcode.com/problemset/ -> filter Difficulty: Easy + current topic (Arrays, Strings, Stack, LL, etc.).',
+            'Pick 2 problems. Think for 15 min on paper BEFORE looking at hints; code in C++ and click Submit.',
+            'Spend the remaining 20 min revising the 1 toughest EM-II question from this week.'
+          ];
+        }
+        if (dow === 6) {
+          return [
+            'Log in to your IKS_MOOC portal -> watch this week’s video lecture(s) at 1.5x speed and note key terms/names.',
+            'Attempt & submit this week’s MOOC quiz/assignment BEFORE the Sunday deadline.',
+            'Spend 10 min checking your EDG drawing sheets/workshop file status so pending work never piles up.'
+          ];
+        }
+        return [
+          'Read your 1-page EM-II formula sheet once from top to bottom (10 min — active recall, cover right side).',
+          'Close your notebook and quickly list 3 weak concepts from this week to watch closely next week.',
+          'Take real rest & sleep early — your Monday morning shift starts at 7:30 AM!'
+        ];
+      }
+
+      function buildCareerSteps(dow, monthNum, topic, idx) {
+        var commitMsg = safeCommitLabel(topic);
+        if (dow === 1) {
+          return [
+            'Open VS Code Terminal (Ctrl + ~) inside your DS-in-CPP repo folder.',
+            {
+              text: 'Check status first and make sure NO .exe / .o / junk files are listed (if any show up, check your .gitignore!):',
+              cmd: 'git status'
+            },
+            {
+              text: 'Stage, commit using Conventional Commit format, and push today’s C++ code:',
+              cmd: 'git add .\ngit commit -m "feat: add ' + commitMsg + '"\ngit push'
+            },
+            'Open github.com/your-username and refresh to confirm your green square & clean folder!'
+          ];
+        }
+        if (dow === 2) {
+          return [
+            'Open linkedin.com and search #AIML, #Python, #DSA, or #GenAI (switch filter to "Posts" -> "Past week").',
+            'Pick 1 genuinely educational post from a developer, student builder, or AI educator (skip motivational quote spam).',
+            'Leave 1 thoughtful 2-line comment: mention what you learned, share a related insight, or ask a smart question (never "CFBR" or "Great post!").',
+            'Bookmark the post via "..." -> Save if it teaches something useful for Sem 2 projects.'
+          ];
+        }
+        if (dow === 3) {
+          return [
+            'Inside your DS-in-CPP folder, create/open the weekly lab folder (e.g., College_Labs/Week_' + pad2(Math.ceil(idx / 7)) + ').',
+            'Move today’s cleaned DS-L .cpp files inside and add a 2-line comment header (Problem + Time Complexity).',
+            {
+              text: 'Push today’s college lab folder to GitHub:',
+              cmd: 'git status\ngit add .\ngit commit -m "feat: add DS-L lab solutions week ' + Math.ceil(idx / 7) + '"\ngit push'
+            }
+          ];
+        }
+        if (dow === 4) {
+          return [
+            'Search LinkedIn for "Karnavati University" or "UIT" seniors in AIML/SWE, OR active Python/AI engineers & peers.',
+            'Open the LinkedIn Profile Pro tab inside this Hub -> scroll to "300-Character Connection Request Notes".',
+            'Replace [Name] & [Area] in 2 notes (check the green X/300 counter so it stays under 300 chars!).',
+            'On each profile click Connect -> "Add a note" -> paste -> Send (NEVER send blank invites to strangers!).'
+          ];
+        }
+        if (dow === 5) {
+          return [
+            'Save today’s accepted LeetCode solutions inside DS-in-CPP/LeetCode/ using clean names (e.g., 0001_two_sum.cpp).',
+            'Open DS-in-CPP/README.md and add 1 row per problem: | Problem | Topic | Time | Link |',
+            {
+              text: 'Commit & push your Friday LeetCode log:',
+              cmd: 'git add .\ngit commit -m "docs: log friday leetcode solutions"\ngit push'
+            }
+          ];
+        }
+        if (dow === 6) {
+          var postWeek = (Math.ceil(idx / 7) % 2 === 0);
+          return [
+            'Pick 1 repo on your GitHub and verify it has: 1-line summary, Tech Stack, "How to Run" steps, and 1 output screenshot in docs/.',
+            postWeek
+              ? 'Publish a Build-in-Public post! Open LinkedIn Profile Pro tab -> copy Post #1 or #2 -> personalize with what YOU actually learned this fortnight -> attach a clean screenshot -> Post!'
+              : 'Draft 3 bullet notes for next Saturday’s LinkedIn post (what you built, 1 bug you solved, 1 takeaway).',
+            'If a mini-project is complete, copy its GitHub link and add it to LinkedIn -> Profile -> Add section -> Recommended -> Featured.'
+          ];
+        }
+        return [
+          'Open github.com/your-username -> inspect this week’s contribution graph (aim for 3–5 active green days; zero stress if busy!).',
+          'Open GitHub Profile Pro & LinkedIn Profile Pro tabs -> tick at least 1 audit checklist item you completed this week.',
+          'Write your top 3 coding/study targets for next Monday–Saturday in Sunday’s Daily Notes box.'
+        ];
+      }
+
+      function generateAllDays() {
+        var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr'];
+        var DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        var TYPING_DRILLS = [
+          '10 min Keybr: focus on accuracy (96%+) over raw speed',
+          '12 min Monkeytype 60s English + warm-up stretch',
+          '15 min Code typing: brackets {}, semicolons ;, pointers -> & ::',
+          '10 min Python rhythm drill: colons :, indentation, def/return',
+          '12 min Numbers & operators drill (+ - * / == != <= >=)',
+          '15 min Speed burst: 3×60s Monkeytype tests & log best WPM',
+          '10 min Relaxed posture check & weak-key review on Keybr'
+        ];
+
+        var headstart = {
+          1: {
+            track: 'Headstart', phase: 'Headstart (Pre-College)',
+            core: 'Setup VS Code + MSYS2 (MinGW g++) + Python 3 (tick PATH) + Git. Run Hello World in both .cpp and .py.',
+            secondary: 'GitHub Account + Student Developer Pack mail prep (college email & ID proof ready).',
+            career: 'Configure Git identity, save Day 1 typing baseline & add pro bio on GitHub.',
+            yt: 'https://www.youtube.com/results?search_query=CodeWithHarry+install+VS+Code+MinGW+C%2B%2B+and+Python',
+            steps: {
+              typing: [
+                'Open keybr.com (or the Typing Lab tab in this Hub) — no account required to start.',
+                'Keep left fingers on A-S-D-F, right fingers on J-K-L-;, thumbs on Spacebar, wrists straight.',
+                'Type for 10 min without looking at the keyboard. Don’t chase speed today — aim for 96%+ accuracy.',
+                'Go to Typing Lab tab -> take a quick 60s test -> click "Save Result to Growth Chart" (this is your Day 1 baseline!).'
+              ],
+              core: [
+                'Open the "Setup & VS Code" tab in this Hub and download all 4 installers from official links: VS Code, MSYS2, Python 3.x, and Git.',
+                'Install Python 3.x FIRST — on the very first screen MUST tick the bottom checkbox "Add Python to PATH" -> click Install Now.',
+                {
+                  text: 'Install MSYS2 to C:\\msys64. Open "MSYS2 UCRT64" terminal from Start Menu and paste this command (press Y when asked):',
+                  cmd: 'pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain'
+                },
+                'Add C:\\msys64\\ucrt64\\bin to Windows PATH: Start -> type "Environment Variables" -> Edit system env vars -> Environment Variables -> double-click "Path" under System variables -> New -> paste C:\\msys64\\ucrt64\\bin -> click OK on all windows.',
+                'Open VS Code -> click Extensions icon (Ctrl+Shift+X) -> install: C/C++ (Microsoft), Code Runner, Python, Pylance, Jupyter, and Error Lens.',
+                {
+                  text: 'Restart VS Code, open Terminal (Ctrl + ~), verify all 3 tools, then run Hello World in hello.cpp & hello.py using Code Runner:',
+                  cmd: 'g++ --version\npython --version\ngit --version'
+                }
+              ],
+              secondary: [
+                'Step 1 — Create GitHub Account: Open github.com -> Sign up with your personal Gmail (e.g., gmail.com) and choose a clean professional username like "firstname-aiml" or "firstname-lastname". Verify email OTP.',
+                'Step 2 — Check Official College Email: Look for your Karnavati University / UIT student email (e.g., @karnavatiuniversity.edu.in). If college hasn’t issued it yet (since sem starts Jan 5), write a reminder to ask IT/admin on Jan 5 — keep the rest ready today!',
+                'Step 3 — Add College Email to GitHub (Keep Personal as Primary!): Go to github.com -> click profile pic -> Settings -> Emails -> add your college email -> click "Verify" link in college inbox. Keep personal Gmail as Primary so you never lose your account after 2030!',
+                'Step 4 — Prepare ID Proof Photo: Take a bright, glare-free photo of your College ID Card (must clearly show your FULL NAME, Karnavati University name, photo, and valid year 2026–2030). No ID yet? Use your Admission Confirmation / Fee Receipt showing current date.',
+                'Step 5 — Apply for Student Developer Pack: Open education.github.com/pack -> click "Sign up for Student Developer Pack" -> select "Student" -> choose Karnavati University -> upload your ID proof (turn on browser location if asked) -> enter short reason ("B.Tech AIML student learning C++, Python & AI") -> Submit!',
+                'Step 6 — Wait for Approval Email: Review takes 1–7 days. Once approved, you get GitHub Pro badge, Copilot Student access, free domain perks & cloud credits!'
+              ],
+              career: [
+                {
+                  text: 'In VS Code Terminal, tell Git your real name & the SAME email you used on GitHub (replace placeholders before running):',
+                  cmd: 'git config --global user.name "Your Full Name"\ngit config --global user.email "you@gmail.com"\ngit config --global init.defaultBranch main'
+                },
+                'On GitHub -> click profile photo -> Edit profile -> add a clean headshot, Bio: "B.Tech AIML (GenAI) | C++ & Python | Karnavati Univ", and Location: "Gandhinagar, India".',
+                'Open the "GitHub Profile Pro" tab -> tick completed checklist items (gh1, gh2) and bookmark this Study Hub (or add to phone home screen using deploy_guide.md).',
+                'Create 1 main folder on your Desktop/Documents called "Sem2_AIML" to keep DS-in-CPP and Python-AIML-Journey organized all semester.'
+              ]
+            }
+          },
+          2: {
+            track: 'Headstart', phase: 'Headstart (Pre-College)',
+            core: 'C++ Transition: cin/cout, loops, functions, pointers (& and *), basic class/struct + reverse array & STL vector.',
+            secondary: 'EM-II Refresh: 1-page formula sheet (Differentiation, Integration & Matrices).',
+            career: 'Create repo "DS-in-CPP" with .gitignore and push Day 2 programs.',
+            yt: 'https://www.youtube.com/results?search_query=take+U+forward+C%2B%2B+basics+and+STL+vector+one+shot',
+            steps: {
+              typing: buildTypingSteps(1),
+              core: [
+                'Watch the first 60 min of Striver’s or Apna College’s C++ basics video — focus only on the difference from C (#include <iostream>, using namespace std;, cin >>, cout <<).',
+                'Code 3 quick warm-up files inside Sem2_AIML/DS-in-CPP/01_Basics/: (a) sum & avg of 2 numbers, (b) even/odd check, (c) factorial function.',
+                'Draw Pointers on paper: draw a box holding x = 10 at address 0x100, and pointer p = &x. Write swap(&a, &b) using Call by Reference.',
+                'Create a simple Student class (name, marks, print() method) and run it with Code Runner.',
+                'Watch just the "vector" section of Striver’s C++ STL video, then write reverse_array.cpp using vector<int> with push_back(), size(), and two pointers (l, r).'
+              ],
+              secondary: [
+                'Take 1 blank A4 sheet and divide it into 3 neat sections with a ruler/pen.',
+                'Box 1 (Differentiation): Write Product Rule, Quotient Rule, Chain Rule, plus derivatives of sin/cos/tan/e^x/ln(x).',
+                'Box 2 (Integration): Write standard integrals (x^n, 1/x, e^x, sin, cos, sec^2) and basic by-parts formula.',
+                'Box 3 (Matrices): Write rules for matrix multiplication (size match m×n * n×p), transpose, 2×2 & 3×3 determinant, and adjoint inverse formula.',
+                'Solve 2 tiny numerical examples per box on rough paper to wake up your math muscle before Jan 5!'
+              ],
+              career: [
+                'Go to github.com -> top-right "+" icon -> "New repository" -> Name: DS-in-CPP -> Public -> click "Create repository" (leave README/gitignore unchecked for now).',
+                'In VS Code, inside Sem2_AIML/DS-in-CPP, create a new file named exactly ".gitignore" -> copy the Combined C++ & Python template from the "GitHub Profile Pro" tab -> paste & save (this blocks .exe files!).',
+                {
+                  text: 'Open VS Code Terminal inside Sem2_AIML/DS-in-CPP and run these commands (replace YOUR-USERNAME):',
+                  cmd: 'git init\ngit add .\ngit commit -m "feat: add day 2 cpp basics pointers and vectors"\ngit branch -M main\ngit remote add origin https://github.com/YOUR-USERNAME/DS-in-CPP.git\ngit push -u origin main'
+                },
+                'When Git asks to login, click "Sign in with your browser" -> Authorize Git Credential Manager.',
+                'Refresh your GitHub repo page -> confirm ONLY .cpp files and .gitignore appear (zero .exe files!).'
+              ]
+            }
+          },
+          3: {
+            track: 'Headstart', phase: 'Headstart (Pre-College)',
+            core: 'Python Basics: input(), if-elif-else, loops, lists, dicts, slicing & functions (palindrome + word frequency).',
+            secondary: 'Applied AI Overview: Compare AI vs ML vs Deep Learning vs GenAI.',
+            career: 'Create repo "Python-AIML-Journey" and push your first notebook.',
+            yt: 'https://www.youtube.com/results?search_query=Apna+College+Python+one+shot+for+beginners',
+            steps: {
+              typing: buildTypingSteps(2),
+              core: [
+                'Watch Apna College / CodeWithHarry Python basics (Variables, Data Types, input(), int(), if-elif-else, loops). Remember: Python has NO { } or ; — use 4-space indentation!',
+                'Create Sem2_AIML/Python-AIML-Journey/01_Basics/day3_basics.py and build: (1) CLI calculator (+,-,*,/), (2) multiplication table using for-loop, (3) palindrome checker using s == s[::-1].',
+                'Now watch Lists, Tuples, Dictionaries & def functions. Test list slicing (nums[1:4], nums[::-1]) and .append() / .sort() directly in terminal.',
+                'Write 3 logic functions: (a) remove duplicates from a list, (b) word frequency counter using a dict, (c) return only even numbers from a list.',
+                'Run python day3_basics.py in terminal and test edge cases like uppercase words ("Madam") or empty input.'
+              ],
+              secondary: [
+                'Click the YouTube button or search CampusX "AI vs ML vs DL vs GenAI".',
+                'Draw 4 nested circles in your notebook: AI (outermost) ⊃ Machine Learning ⊃ Deep Learning ⊃ Generative AI (innermost).',
+                'Write 1 simple definition + 2 real-life examples next to each circle (e.g., Rule-based Chess, Spam Filter/House Price, Face Recognition, ChatGPT/Image Gen).',
+                'Also jot down Supervised Learning (labeled data) vs Unsupervised Learning (unlabeled patterns) in 2 lines each.'
+              ],
+              career: [
+                'Go to github.com -> "+" -> "New repository" -> Name: Python-AIML-Journey -> Public -> Create repository.',
+                'Add the exact same ".gitignore" file (from GitHub Profile Pro tab) inside Sem2_AIML/Python-AIML-Journey/ so __pycache__ and .ipynb_checkpoints never upload.',
+                {
+                  text: 'Open VS Code Terminal inside Sem2_AIML/Python-AIML-Journey and push your Day 3 files (replace YOUR-USERNAME):',
+                  cmd: 'git init\ngit add .\ngit commit -m "feat: add python basics and word frequency dict"\ngit branch -M main\ngit remote add origin https://github.com/YOUR-USERNAME/Python-AIML-Journey.git\ngit push -u origin main'
+                },
+                'Optional: Open colab.research.google.com -> create a test notebook -> click File -> Save a copy in GitHub to verify cloud notebooks work!'
+              ]
+            }
+          },
+          4: {
+            track: 'Headstart', phase: 'Headstart (Pre-College)',
+            core: 'Blind Revision: Rewrite Pointer Swap, Array Reverse (C++) & Word Count Dict (Python) without notes.',
+            secondary: 'Skim Sem 2 Unit-1 headings for DS, PP, AAI & EM-II before Jan 5.',
+            career: 'Make GitHub & LinkedIn look PRO: upload Profile README.md + headline + banner.',
+            yt: 'https://www.youtube.com/results?search_query=CampusX+AI+vs+ML+vs+DL+vs+Generative+AI',
+            steps: {
+              typing: buildTypingSteps(3),
+              core: [
+                'Close YouTube, GitHub, and your Day 2–3 files completely. No peeking for 40 minutes!',
+                'Open 4 blank files: rev_swap.cpp, rev_array.cpp, rev_wordcount.py, rev_dedup.py.',
+                'Type all 4 from memory, compile/run each, and fix any syntax or logic errors yourself.',
+                'Only after finishing, compare with yesterday’s versions and write down 1 syntax mistake you forgot (to stop C++/Python mixing).'
+              ],
+              secondary: [
+                'Open your Sem 2 Karnavati University syllabus PDF (or timetable notes).',
+                'Read ONLY the Unit-1 headings for DS (C++), PP (Python), AAI (Applied AI), and EM-II (Maths).',
+                'Write down 3 unfamiliar words per subject so your brain instantly spots them during tomorrow’s first lectures!',
+                'Glance over your EM-II A4 formula sheet for 10 min, then pack your college bag/charger early for the 7:30 AM morning shift.'
+              ],
+              career: [
+                'PRO GITHUB STEP 1 (Special README): On github.com -> "+" -> New repository -> set Repository name EXACTLY equal to your GitHub username (a green secret-repo message appears!) -> Public -> tick "Add a README file" -> Create.',
+                'PRO GITHUB STEP 2 (Build README): Open "GitHub Profile Pro" tab in this Hub -> enter your Name, Username, University & toggle skills -> click "Copy Markdown" -> go to your special repo -> edit README.md -> paste -> Commit changes! Refresh your profile to see it live.',
+                'PRO GITHUB STEP 3 (Pin Repos): Click "Customize your pins" on your GitHub profile -> pin DS-in-CPP & Python-AIML-Journey.',
+                'PRO LINKEDIN STEP 1 (Photo & URL): Log in to linkedin.com -> upload a clean smiling headshot (plain wall, good lighting) -> click "Edit public profile & URL" (top-right) -> shorten URL to linkedin.com/in/yourname.',
+                'PRO LINKEDIN STEP 2 (Banner): Open canva.com -> Create a design -> Custom size: 1584 × 396 px -> dark navy background -> put "B.Tech AIML & GenAI | Python · C++ DSA" + GitHub link on the RIGHT side (keep bottom-left blank for your photo!) -> download PNG -> upload to LinkedIn.',
+                'PRO LINKEDIN STEP 3 (Headline & About): Open "LinkedIn Profile Pro" tab in this Hub -> copy Headline #1 and About section -> paste into your LinkedIn profile -> add Education (Karnavati University UIT, 2026–2030) -> tick items in both checklists!'
+              ]
+            }
+          }
+        };
+
+        var m1Cpp = ['Variables, I/O & Time Complexity O(n)', 'Arrays: Traversal, Insert, Delete & Max/Min', 'Linear Search & Binary Search + Dry Run', 'Pointers & Call by Reference Deep Dive', 'C++ OOPs: Classes, Constructors & Encapsulation', 'STL: vector, pair, sort() & Iterators', 'Strings in C++: Palindrome & Anagram', 'Two-Pointer Technique Problems', 'Prefix Sum & Sliding Window Basics', 'Dynamic Memory (new/delete) & Structs', 'Recursion Basics: Factorial & Fibonacci', 'Bubble & Selection Sort + Complexity', 'Insertion Sort & Dry-Run Tracing', 'Singly Linked List: Node & Traversal'];
+        var m1Py = ['Variables, Data Types & Operators', 'Conditionals (if/elif/else) & Mini CLI Calc', 'For/While Loops & Pattern Printing', 'Functions, Default Args & Return Values', 'Strings, Slicing & f-strings Practice', 'Lists, Methods & List Comprehensions', 'Tuples & Sets (Remove Duplicates)', 'Dictionaries: Word Counter & Nesting', 'Lambda, map(), filter() & zip()', 'Basic Error Handling (try/except)', 'Modules, pip & Virtual Environments', 'Python Lab Programs Revision', 'File Handling: Read/Write TXT & CSV', 'OOPs in Python: Classes & __init__'];
+
+        var m2Cpp = ['Singly LL: Insert Head/Tail/Position', 'Singly LL: Delete & Search Node', 'Reverse a Linked List (Iterative)', 'Middle of LL (Fast/Slow Pointer)', 'Doubly Linked List Implementation', 'Circular Linked List Basics', 'Stack using Array & STL stack', 'Valid Parentheses (Stack Problem)', 'Queue using Array & STL queue', 'Circular Queue Implementation', 'Merge Sort Divide & Conquer', 'Quick Sort Partition Logic', 'Binary Search on Answer (Easy)', 'Recursion: Subsets & Backtracking Intro'];
+        var m2Py = ['OOPs: Inheritance & Polymorphism', 'CSV & JSON Data Parsing Project', 'NumPy Arrays, Shape, Reshape & Dtype', 'NumPy Indexing, Slicing & Broadcasting', 'NumPy Linear Algebra (Dot, Inverse)', 'Pandas Series & DataFrame Creation', 'Pandas read_csv, head, info & describe', 'Pandas Filtering, loc/iloc & Sorting', 'Handling Missing Values (dropna/fillna)', 'Pandas groupby() & Aggregation', 'Exploratory Data Analysis Mini-Lab', 'Matplotlib Line, Bar & Scatter Plots', 'Matplotlib Subplots & Labeling', 'Python Project #1 Cleanup & README'];
+
+        var m3Cpp = ['Binary Tree Node & Pre/In/Postorder', 'Level Order Traversal (BFS Queue)', 'Height, Diameter & Leaf Count of Tree', 'BST: Insert, Search & Min/Max', 'BST: Delete Node & Validate BST', 'Priority Queue & Min/Max Heap (STL)', 'Top-K Elements using Heap', 'Hashing & unordered_map Frequency', 'Two Sum & Subarray Sum (Hashing)', 'Graph Representation (Adj List/Matrix)', 'Graph BFS Traversal & Connected Nodes', 'Graph DFS Traversal & Cycle Intro', 'Shortest Path Intuition (Unweighted)', 'Greedy Basics & Revision Sheet'];
+        var m3Py = ['Seaborn Histograms, Boxplots & Heatmap', 'Data Cleaning Capstone Notebook', 'Scikit-learn Workflow & Train/Test Split', 'Linear Regression Intuition & Code', 'Model Metrics: MAE, MSE, R2 Score', 'Logistic Regression Classification', 'Confusion Matrix, Precision & Recall', 'KNN / Decision Tree Simple Model', 'Saving Models with joblib/pickle', 'Build Mini AI Project (Part 1: Data)', 'Build Mini AI Project (Part 2: Train)', 'Build Mini AI Project (Part 3: UI/CLI)', 'Deploy Demo or Record Output GIF', 'Project #2 Documentation & Polish'];
+
+        var m4Focus = ['EM-II Unit 1 PYQs + DS Arrays Revision', 'DS Linked List/Stack/Queue Handwritten Dry Run', 'PP File Handling, OOPs & Lab File Check', 'AAI Concepts & Prompt Engineering Viva Prep', 'IWP HTML/CSS/JS Practical File Polish', 'EDG Drawings & Workshop Sheet Submission', 'EM-II Unit 2/3 Derivations & 8 Solved Qs', 'DS Trees/BST/Graph Algorithms Cheat Sheet', 'PP NumPy/Pandas Rapid Coding Drill', 'IKS_MOOC Final Quizzes & Pending Videos', 'Full DS Mock Coding Test (3 Problems)', 'Full Python Lab Mock Test (Timed)', 'EM-II Formula Sheet Complete Revision', 'GitHub & LinkedIn Sem-2 Showcase Wrap-Up'];
+
+        var days = [];
+        var cIdx = 0, pIdx = 0, rIdx = 0;
+
+        for (var i = 0; i < 120; i++) {
+          var dt = new Date(2027, 0, 1 + i);
+          var yyyy = dt.getFullYear();
+          var mm = dt.getMonth();
+          var dd = dt.getDate();
+          var dow = dt.getDay();
+          var dateStr = yyyy + '-' + pad2(mm + 1) + '-' + pad2(dd);
+          var label = DAY_NAMES[dow] + ', ' + dd + ' ' + MONTH_NAMES[mm] + ' 2027';
+          var monthKey = MONTH_NAMES[mm].toLowerCase();
+          var typingTask = TYPING_DRILLS[i % TYPING_DRILLS.length];
+
+          var info;
+          if (i < 4) {
+            info = headstart[i + 1];
+          } else {
+            var monthNum = mm + 1;
+            var secondaryPool = {
+              1: 'IWP: HTML5 semantics & forms + EDG lecture notes (25 min).',
+              2: 'EM-II: Solve 6 practice problems on class topics (40 min).',
+              3: 'EM-II: Revise today’s derivation + DS-L lab code clean-up.',
+              4: 'AAI: Read core AI concept & prep Friday PP-L / AAI-L labs.',
+              5: 'EM-II: Weekly tough questions + 2 Easy LeetCode drills.',
+              6: 'IKS_MOOC: Complete weekly quiz/assignment + EDG sheet check.',
+              0: 'Rest/Buffer: Review 1-page formula sheet & weak bugs.'
+            };
+            var careerPool = {
+              1: 'GitHub: Commit Monday DS code with "feat:" Conventional Commit.',
+              2: 'LinkedIn: Spend 5 min reading & commenting smartly on 1 AI post.',
+              3: 'GitHub: Push cleaned Wednesday DS-L lab solution folder.',
+              4: 'LinkedIn: Send 2 personalized 300-char invites to seniors/peers.',
+              5: 'GitHub: Document solved LeetCode problems in README log.',
+              6: 'LinkedIn/GitHub: Polish 1 repo README or draft weekly learning post.',
+              0: 'Audit: Check weekly green squares & plan next week priorities.'
+            };
+
+            var track, phase, core, ytQuery, topicName;
+            if (monthNum === 1) {
+              phase = 'Month 1: Foundations';
+              if (dow === 1 || dow === 3 || dow === 5) {
+                track = 'C++';
+                topicName = m1Cpp[cIdx++ % m1Cpp.length];
+                core = 'C++ (DS): ' + topicName + ' — code 2 exercises + dry run.';
+                ytQuery = topicName + ' C++ DSA Apna College Striver';
+              } else if (dow === 2 || dow === 4) {
+                track = 'Python';
+                topicName = m1Py[pIdx++ % m1Py.length];
+                core = 'Python (PP): ' + topicName + ' — type & debug without copying.';
+                ytQuery = topicName + ' Python CodeWithHarry';
+              } else if (dow === 6) {
+                track = 'Project';
+                topicName = 'python aai cli mini project';
+                core = 'Saturday Mini-Build: Combine Python + AAI basics (CLI quiz or data script).';
+                ytQuery = 'Python beginner mini project CampusX';
+              } else {
+                track = 'Revision';
+                topicName = 'weekly revision cpp python';
+                core = 'Weekly Revision: Re-solve 2 stuck C++/Python programs from this week.';
+                ytQuery = 'C++ STL vector practice problems';
+              }
+            } else if (monthNum === 2) {
+              phase = 'Month 2: Core Structures';
+              if (dow === 1 || dow === 3 || dow === 5) {
+                track = 'C++';
+                topicName = m2Cpp[cIdx++ % m2Cpp.length];
+                core = 'C++ (DS): ' + topicName + ' — draw diagram first, then code.';
+                ytQuery = topicName + ' C++ DSA Love Babbar Striver';
+              } else if (dow === 2 || dow === 4) {
+                track = 'Python';
+                topicName = m2Py[pIdx++ % m2Py.length];
+                core = 'Python + Data: ' + topicName + ' (run in Google Colab/VS Code).';
+                ytQuery = topicName + ' Python CampusX';
+              } else if (dow === 6) {
+                track = 'Project';
+                topicName = 'pandas eda project 1';
+                core = 'Project #1 (GitHub): Pandas CSV analyzer + Matplotlib visuals + clean README.';
+                ytQuery = 'Pandas EDA mini project Python';
+              } else {
+                track = 'Revision';
+                topicName = 'weekly revision labs em2';
+                core = 'Weekly Revision: Refactor DS-L/PP-L lab files & update EM-II formula sheet.';
+                ytQuery = 'Engineering Maths 2 matrices eigenvalues Gajendra Purohit';
+              }
+            } else if (monthNum === 3) {
+              phase = 'Month 3: Level Up & Projects';
+              if (dow === 1 || dow === 3 || dow === 5) {
+                track = 'C++';
+                topicName = m3Cpp[cIdx++ % m3Cpp.length];
+                core = 'C++ (DS): ' + topicName + ' — solve 1–2 LeetCode/GFG problems.';
+                ytQuery = topicName + ' C++ Striver';
+              } else if (dow === 2 || dow === 4) {
+                track = 'Python';
+                topicName = m3Py[pIdx++ % m3Py.length];
+                core = 'Python + ML: ' + topicName + ' in notebook with markdown notes.';
+                ytQuery = topicName + ' CampusX';
+              } else if (dow === 6) {
+                track = 'Project';
+                topicName = 'ai genai mini project 2';
+                core = 'Project #2 (AI/GenAI): Ship ML demo or prompt app + LinkedIn post screenshot.';
+                ytQuery = 'Scikit learn end to end mini project Python';
+              } else {
+                track = 'Revision';
+                topicName = 'trees graphs mock trace';
+                core = 'Weekly Revision: Mock whiteboard trace of 2 Trees/Graph algorithms + EM-II.';
+                ytQuery = 'Graph BFS DFS visual explanation';
+              }
+            } else {
+              phase = 'Month 4: Exam & CGPA Mode';
+              track = 'Revision';
+              topicName = m4Focus[rIdx++ % m4Focus.length];
+              core = topicName;
+              ytQuery = core + ' BTech exam revision';
+            }
+
+            info = {
+              track: track,
+              phase: phase,
+              core: core,
+              secondary: secondaryPool[dow],
+              career: careerPool[dow],
+              yt: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ytQuery),
+              steps: {
+                typing: buildTypingSteps(i),
+                core: buildCoreSteps(monthNum, track, topicName, i + 1),
+                secondary: buildSecondarySteps(dow),
+                career: buildCareerSteps(dow, monthNum, topicName, i + 1)
+              }
+            };
+          }
+
+          days.push({
+            idx: i + 1,
+            dateStr: dateStr,
+            label: label,
+            monthKey: monthKey,
+            track: info.track,
+            phase: info.phase,
+            tasks: {
+              typing: typingTask,
+              core: info.core,
+              secondary: info.secondary,
+              career: info.career
+            },
+            steps: info.steps,
+            yt: info.yt
+          });
+        }
+        return days;
+      }
+
+      var ALL_DAYS = generateAllDays();
+
+      // ============================================================
+      // 3. SAFE STORAGE & DEFAULT STATE
+      // ============================================================
+      var memStore = {};
+      function safeGet(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+      }
+      function safeSet(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+      }
+
+      function defaultState() {
+        return {
+          tasks: {},
+          notes: {},
+          subjects: {},
+          typingLogs: [],
+          ghChecks: {},
+          liChecks: {},
+          setupExts: {},
+          skills: ['Python', 'C++', 'Data Structures', 'NumPy', 'Pandas', 'Git', 'GitHub', 'VS Code'],
+          readme: {
+            name: 'Your Name',
+            user: 'your-github-username',
+            uni: 'Karnavati University (UIT)',
+            focus: 'DSA in C++, Python, & Applied AI'
+          },
+          li: {
+            name: 'Your Name',
+            uni: 'Karnavati University (UIT)',
+            project: 'Student Grade Analyzer in Python',
+            goal: 'AI/ML Engineering Internships'
+          },
+          connNotes: {
+            senior: 'Hi [Name], I am a Sem 2 B.Tech AIML (GenAI) student at UIT, Karnavati University. Loved seeing your work in [Area]. Would love to connect and learn from your journey!',
+            prof: 'Respected Prof. [Name], I am a first-year AIML student attending Sem 2 at UIT. I enjoy building with Python & C++ and would be honored to stay connected here.',
+            recruiter: 'Hi [Name], I am a B.Tech AIML student building foundations in C++ DSA, Python & Applied AI (sharing code on GitHub). Would love to connect and stay updated on future tech roles.',
+            peer: 'Hey [Name]! Fellow Sem 2 engineering student here focusing on Python, C++ DSA & daily typing consistency. Always happy to connect with peers who love building!'
+          }
+        };
+      }
+
+      function sanitizeState(raw) {
+        var base = defaultState();
+        if (!raw || typeof raw !== 'object') return base;
+        if (raw.tasks && typeof raw.tasks === 'object') base.tasks = raw.tasks;
+        if (raw.notes && typeof raw.notes === 'object') base.notes = raw.notes;
+        if (raw.subjects && typeof raw.subjects === 'object') base.subjects = raw.subjects;
+        if (Array.isArray(raw.typingLogs)) base.typingLogs = raw.typingLogs.slice(0, 200);
+        if (raw.ghChecks && typeof raw.ghChecks === 'object') base.ghChecks = raw.ghChecks;
+        if (raw.liChecks && typeof raw.liChecks === 'object') base.liChecks = raw.liChecks;
+        if (raw.setupExts && typeof raw.setupExts === 'object') base.setupExts = raw.setupExts;
+        if (Array.isArray(raw.skills)) base.skills = raw.skills;
+        if (raw.readme && typeof raw.readme === 'object') base.readme = Object.assign(base.readme, raw.readme);
+        if (raw.li && typeof raw.li === 'object') base.li = Object.assign(base.li, raw.li);
+        if (raw.connNotes && typeof raw.connNotes === 'object') base.connNotes = Object.assign(base.connNotes, raw.connNotes);
+        return base;
+      }
+
+      var state = defaultState();
+      function loadState() {
+        try {
+          var saved = safeGet(STORAGE_KEY);
+          if (saved) state = sanitizeState(JSON.parse(saved));
+        } catch (e) {
+          state = defaultState();
+        }
+      }
+      function saveState() {
+        try { safeSet(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // ============================================================
+      // 4. UI UTILITIES (Escape, Toast, Copy — zero alert/confirm)
+      // ============================================================
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      var toastTimer = null;
+      function showToast(msg, icon) {
+        var box = document.getElementById('toast-box');
+        var msgEl = document.getElementById('toast-msg');
+        var iconEl = document.getElementById('toast-icon');
+        if (!box || !msgEl) return;
+        msgEl.textContent = msg;
+        if (iconEl) iconEl.textContent = icon || '✅';
+        box.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.classList.remove('is-show'); }, 2200);
+      }
+
+      function copyText(text, label) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? ('Copied: ' + (label || 'Text')) : 'Select text & press Ctrl+C', ok ? '✅' : '⚠️');
+        } catch (e) {
+          showToast('Copy failed — select manually', '⚠️');
+        }
+      }
+
+      // ============================================================
+      // 5. NAVIGATION & MODAL
+      // ============================================================
+      var currentTab = 'overview';
+      var selectedMonth = 'jan';
+      var selectedDayStr = '2027-01-01';
+      var currentHeadlines = [];
+      var currentPosts = [];
+      var openSteps = { typing: true, core: true, secondary: true, career: true };
+      var currentStepCmds = [];
+
+      function switchTab(id) {
+        var panel = document.getElementById('tab-' + id);
+        if (!panel) return;
+        currentTab = id;
+
+        var panels = document.querySelectorAll('.tab-panel');
+        for (var i = 0; i < panels.length; i++) {
+          panels[i].classList.remove('is-active');
+        }
+        panel.classList.add('is-active');
+
+        var navBtns = document.querySelectorAll('[data-tab]');
+        for (var j = 0; j < navBtns.length; j++) {
+          var b = navBtns[j];
+          var isActive = b.getAttribute('data-tab') === id;
+          if (isActive) {
+            b.classList.add('is-active');
+            b.setAttribute('aria-current', 'page');
+          } else {
+            b.classList.remove('is-active');
+            b.removeAttribute('aria-current');
+          }
+        }
+
+        if (id === 'overview') updateKPIsAndRoadmap();
+        if (id === 'planner') { renderDaySpotlight(); renderPlannerList(); }
+        if (id === 'typing') renderTypingLogsAndChart();
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+
+      function openResetModal() {
+        var m = document.getElementById('reset-modal');
+        if (m) m.classList.add('is-open');
+      }
+      function closeResetModal() {
+        var m = document.getElementById('reset-modal');
+        if (m) m.classList.remove('is-open');
+      }
+
+      // ============================================================
+      // 6. OVERVIEW: KPIs, ROADMAP & SUBJECTS
+      // ============================================================
+      function isTaskDone(dateStr, key) {
+        return !!(state.tasks[dateStr] && state.tasks[dateStr][key]);
+      }
+      function dayCompletedCount(dateStr) {
+        var keys = ['typing', 'core', 'secondary', 'career'];
+        var c = 0;
+        for (var i = 0; i < keys.length; i++) {
+          if (isTaskDone(dateStr, keys[i])) c++;
+        }
+        return c;
+      }
+
+      function updateKPIsAndRoadmap() {
+        var totalTasksDone = 0;
+        var fullDaysDone = 0;
+        var streak = 0, bestStreak = 0;
+        var monthTotals = { jan: 0, feb: 0, mar: 0, apr: 0 };
+        var monthCounts = { jan: 31 * 4, feb: 28 * 4, mar: 31 * 4, apr: 30 * 4 };
+
+        for (var i = 0; i < ALL_DAYS.length; i++) {
+          var d = ALL_DAYS[i];
+          var c = dayCompletedCount(d.dateStr);
+          totalTasksDone += c;
+          monthTotals[d.monthKey] += c;
+          if (c === 4) {
+            fullDaysDone++;
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+          }
+        }
+
+        var pct = Math.round((totalTasksDone / (120 * 4)) * 100);
+        var setText = function (id, val) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setText('sidebar-progress-pct', pct + '%');
+        setText('mob-progress-pct', pct + '%');
+        var sb = document.getElementById('sidebar-progress-bar');
+        if (sb) sb.style.width = pct + '%';
+
+        setText('kpi-days', fullDaysDone);
+        setText('kpi-tasks', totalTasksDone);
+        setText('kpi-streak', bestStreak);
+
+        var peakWpm = 0;
+        for (var t = 0; t < state.typingLogs.length; t++) {
+          if (Number(state.typingLogs[t].wpm) > peakWpm) peakWpm = Number(state.typingLogs[t].wpm);
+        }
+        setText('kpi-wpm', peakWpm);
+        setText('kpi-typing-count', state.typingLogs.length);
+
+        var ghDone = 0;
+        for (var g = 0; g < GH_CHECKLIST.length; g++) if (state.ghChecks[GH_CHECKLIST[g].id]) ghDone++;
+        var ghPct = Math.round((ghDone / GH_CHECKLIST.length) * 100);
+        setText('kpi-gh', ghPct);
+        setText('gh-score-badge', ghPct + '%');
+
+        var liDone = 0;
+        for (var l = 0; l < LI_CHECKLIST.length; l++) if (state.liChecks[LI_CHECKLIST[l].id]) liDone++;
+        var liPct = Math.round((liDone / LI_CHECKLIST.length) * 100);
+        setText('kpi-li', liPct);
+        setText('li-score-badge', liPct + '%');
+
+        // Roadmap bars
+        var rm = document.getElementById('roadmap-bars');
+        if (rm) {
+          var meta = [
+            { key: 'jan', title: 'Month 1 · January (Base & Headstart)', sub: 'C++ Pointers/STL, Python Basics, EM-II Matrices', bar: 'from-sky-500 to-cyan-400' },
+            { key: 'feb', title: 'Month 2 · February (Core Structures)', sub: 'Linked List/Stack/Queue, NumPy, Pandas, Project #1', bar: 'from-violet-500 to-sky-400' },
+            { key: 'mar', title: 'Month 3 · March (Level Up & AI)', sub: 'Trees/Graphs, Scikit-learn, Project #2, LinkedIn Post', bar: 'from-emerald-500 to-teal-400' },
+            { key: 'apr', title: 'Month 4 · April (Exams & CGPA)', sub: 'PYQs, Lab Files, EDG/IKS Wrap-Up, Portfolio Polish', bar: 'from-amber-500 to-orange-400' }
+          ];
+          var html = '';
+          for (var m = 0; m < meta.length; m++) {
+            var item = meta[m];
+            var mpct = Math.round((monthTotals[item.key] / monthCounts[item.key]) * 100);
+            html +=
+              '<div class="bg-obsidian border border-stroke rounded-xl p-3.5 space-y-2">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="text-xs font-bold text-white">' + esc(item.title) + '</span>' +
+                  '<span class="text-xs font-extrabold text-sky-400">' + mpct + '%</span>' +
+                '</div>' +
+                '<div class="w-full h-2 bg-surface2 rounded-full overflow-hidden">' +
+                  '<div class="h-full bg-gradient-to-r ' + item.bar + ' transition-all duration-300" style="width:' + mpct + '%"></div>' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-400">' + esc(item.sub) + ' (' + monthTotals[item.key] + '/' + monthCounts[item.key] + ' tasks)</p>' +
+              '</div>';
+          }
+          rm.innerHTML = html;
+        }
+      }
+
+      function renderSubjects() {
+        var grid = document.getElementById('subjects-grid');
+        if (!grid) return;
+        var html = '';
+        for (var i = 0; i < SUBJECTS.length; i++) {
+          var s = SUBJECTS[i];
+          var st = state.subjects[s.code] || 0; // 0 = Not Started, 1 = In Progress, 2 = Exam Ready
+          var stLabel = st === 2 ? '✅ Exam Ready' : (st === 1 ? '⚡ In Progress' : '○ Not Started');
+          var stCls = st === 2
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : (st === 1 ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-surface2 text-slate-400 border-stroke');
+          var tierCls = s.tier === 'Core AIML'
+            ? 'bg-emerald-500/15 text-emerald-300'
+            : (s.tier === 'Medium' ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-600/30 text-slate-300');
+
+          html +=
+            '<div class="bg-obsidian border border-stroke rounded-xl p-4 flex flex-col justify-between gap-3">' +
+              '<div>' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<span class="text-[10px] font-mono text-slate-500">' + esc(s.code) + ' · ' + s.credits + ' Credits</span>' +
+                  '<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0 ' + tierCls + '">' + esc(s.tier) + '</span>' +
+                '</div>' +
+                '<h4 class="text-sm font-bold text-white mt-1.5">' + esc(s.name) + ' <span class="text-sky-400 font-mono text-xs">(' + esc(s.short) + ')</span></h4>' +
+                '<p class="text-[11px] text-slate-400 mt-1">' + esc(s.note) + '</p>' +
+                '<p class="text-[10px] text-slate-500 mt-1.5">Faculty: ' + esc(s.faculty) + '</p>' +
+              '</div>' +
+              '<button type="button" data-cycle-subj="' + esc(s.code) + '" class="w-full py-1.5 rounded-lg border text-xs font-semibold transition ' + stCls + '">' + stLabel + '</button>' +
+            '</div>';
+        }
+        grid.innerHTML = html;
+      }
+
+      // ============================================================
+      // 7. 120-DAY PLANNER
+      // ============================================================
+      function getDayByStr(str) {
+        for (var i = 0; i < ALL_DAYS.length; i++) if (ALL_DAYS[i].dateStr === str) return ALL_DAYS[i];
+        return ALL_DAYS[0];
+      }
+
+      function jumpToNextPending() {
+        for (var i = 0; i < ALL_DAYS.length; i++) {
+          if (dayCompletedCount(ALL_DAYS[i].dateStr) < 4) {
+            selectedDayStr = ALL_DAYS[i].dateStr;
+            selectedMonth = ALL_DAYS[i].monthKey;
+            updateMonthPills();
+            switchTab('planner');
+            return;
+          }
+        }
+        showToast('Awesome! All 120 days are complete! 🎉', '🏆');
+      }
+
+      function updateMonthPills() {
+        var pills = document.querySelectorAll('.month-pill');
+        for (var i = 0; i < pills.length; i++) {
+          var p = pills[i];
+          var active = p.getAttribute('data-month') === selectedMonth;
+          p.className = 'month-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition ' +
+            (active ? 'bg-sky-600 text-white' : 'bg-surface2 text-slate-300 border border-stroke hover:bg-slate-700/60');
+        }
+      }
+
+      function trackBadgeClass(track) {
+        if (track === 'C++') return 'bg-sky-500/20 text-sky-300 border-sky-500/30';
+        if (track === 'Python') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        if (track === 'Headstart') return 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+        if (track === 'Project') return 'bg-violet-500/20 text-violet-300 border-violet-500/30';
+        return 'bg-slate-500/20 text-slate-200 border-slate-500/30';
+      }
+
+      function renderDaySpotlight() {
+        var box = document.getElementById('day-spotlight');
+        if (!box) return;
+        var d = getDayByStr(selectedDayStr);
+        var done = dayCompletedCount(d.dateStr);
+        var prev = d.idx > 1 ? ALL_DAYS[d.idx - 2].dateStr : '';
+        var next = d.idx < 120 ? ALL_DAYS[d.idx].dateStr : '';
+        var noteVal = state.notes[d.dateStr] || '';
+        currentStepCmds = [];
+
+        var allOpen = openSteps.typing && openSteps.core && openSteps.secondary && openSteps.career;
+
+        var taskMeta = [
+          { key: 'typing', icon: '⌨️', label: 'Daily Typing (10–15 min)', text: d.tasks.typing },
+          { key: 'core', icon: '💻', label: 'Core Study Focus (60–75 min)', text: d.tasks.core },
+          { key: 'secondary', icon: '📚', label: 'Secondary Subject (30–45 min)', text: d.tasks.secondary },
+          { key: 'career', icon: '🚀', label: 'GitHub / LinkedIn / Habit (10 min)', text: d.tasks.career }
+        ];
+
+        var tHtml = '';
+        for (var i = 0; i < taskMeta.length; i++) {
+          var tm = taskMeta[i];
+          var checked = isTaskDone(d.dateStr, tm.key);
+          var isOpen = !!openSteps[tm.key];
+          var stepArr = (d.steps && d.steps[tm.key]) ? d.steps[tm.key] : [];
+
+          var stepsListHtml = '';
+          if (isOpen && stepArr.length > 0) {
+            stepsListHtml += '<div class="mt-2 pt-2.5 border-t border-stroke/80"><ol class="step-list text-[11px] text-slate-300">';
+            for (var s = 0; s < stepArr.length; s++) {
+              var st = stepArr[s];
+              if (typeof st === 'string') {
+                stepsListHtml += '<li>' + esc(st) + '</li>';
+              } else {
+                var cmdIdx = currentStepCmds.length;
+                currentStepCmds.push(st.cmd || '');
+                stepsListHtml +=
+                  '<li>' + esc(st.text) +
+                    '<div class="step-cmd-box">' +
+                      '<code>' + esc(st.cmd) + '</code>' +
+                      '<button type="button" data-copy-cmd-idx="' + cmdIdx + '" class="shrink-0 px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-[10px] font-semibold">Copy</button>' +
+                    '</div>' +
+                  '</li>';
+              }
+            }
+            stepsListHtml += '</ol></div>';
+          }
+
+          tHtml +=
+            '<div class="p-3.5 rounded-xl border transition flex flex-col ' +
+              (checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-obsidian/80 border-stroke hover:border-slate-600') + '">' +
+              '<label class="flex items-start gap-3 cursor-pointer">' +
+                '<input type="checkbox" data-day-task="' + d.dateStr + '|' + tm.key + '" ' + (checked ? 'checked' : '') + ' class="mt-0.5 w-4 h-4 accent-emerald-500 rounded shrink-0" />' +
+                '<div class="min-w-0">' +
+                  '<div class="text-[11px] font-bold ' + (checked ? 'text-emerald-300' : 'text-sky-300') + '">' + tm.icon + ' ' + esc(tm.label) + '</div>' +
+                  '<div class="text-xs mt-0.5 leading-relaxed ' + (checked ? 'text-slate-400 line-through' : 'text-slate-100') + '">' + esc(tm.text) + '</div>' +
+                '</div>' +
+              '</label>' +
+              '<div class="mt-2.5 flex items-center justify-end">' +
+                '<button type="button" data-toggle-step="' + tm.key + '" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-slate-700/70 border border-stroke text-[10px] font-semibold text-sky-300 transition">' +
+                  '📋 ' + (isOpen ? 'Hide Steps ▴' : 'How to do it (' + stepArr.length + ' steps) ▾') +
+                '</button>' +
+              '</div>' +
+              stepsListHtml +
+            '</div>';
+        }
+
+        box.innerHTML =
+          '<div class="flex flex-wrap items-start justify-between gap-3">' +
+            '<div>' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="text-xs font-mono font-bold text-sky-400">Day ' + d.idx + ' / 120</span>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full border font-semibold ' + trackBadgeClass(d.track) + '">' + esc(d.track) + '</span>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full bg-surface2 text-slate-300 font-semibold">' + esc(d.phase) + '</span>' +
+              '</div>' +
+              '<h3 class="text-lg sm:text-xl font-extrabold text-white mt-1">' + esc(d.label) + '</h3>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<button type="button" data-toggle-all-steps="1" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-[11px] font-semibold text-sky-300">' + (allOpen ? 'Hide All Steps' : 'Expand All Steps') + '</button>' +
+              '<span class="text-xs font-bold px-2.5 py-1 rounded-lg ' + (done === 4 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-surface2 text-slate-300') + '">' + done + '/4 Done</span>' +
+              '<button type="button" ' + (prev ? 'data-select-day="' + prev + '"' : 'disabled') + ' class="px-3 py-1.5 rounded-xl bg-surface2 hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold text-white">← Prev</button>' +
+              '<button type="button" ' + (next ? 'data-select-day="' + next + '"' : 'disabled') + ' class="px-3 py-1.5 rounded-xl bg-surface2 hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold text-white">Next →</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 xl:grid-cols-2 gap-3">' + tHtml + '</div>' +
+          '<div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-end">' +
+            '<div class="lg:col-span-2">' +
+              '<label for="spot-note-input" class="block text-[11px] font-semibold text-slate-400 mb-1">Daily Notes / Bugs Solved / Formulas (auto-saved)</label>' +
+              '<textarea id="spot-note-input" data-note-day="' + d.dateStr + '" rows="2" placeholder="Write what you learned, tricky bugs, or GitHub commit link..." class="w-full px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs text-slate-100 focus:outline-none focus:border-sky-500">' + esc(noteVal) + '</textarea>' +
+            '</div>' +
+            '<div class="flex flex-col gap-2">' +
+              '<a href="' + esc(d.yt) + '" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/35 text-rose-200 text-xs font-bold text-center transition">▶ Watch Topic Video on YouTube ↗</a>' +
+              '<button type="button" data-mark-all="' + d.dateStr + '" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition">' + (done === 4 ? 'Uncheck All Tasks' : 'Mark All 4 Complete') + '</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderPlannerList() {
+        var listEl = document.getElementById('planner-list');
+        var countEl = document.getElementById('planner-count-label');
+        if (!listEl) return;
+
+        var q = (document.getElementById('planner-search').value || '').trim().toLowerCase();
+        var focusFilter = document.getElementById('planner-focus-filter').value;
+        var statusFilter = document.getElementById('planner-status-filter').value;
+
+        var filtered = [];
+        for (var i = 0; i < ALL_DAYS.length; i++) {
+          var d = ALL_DAYS[i];
+          if (selectedMonth !== 'all' && d.monthKey !== selectedMonth) continue;
+          if (focusFilter !== 'all' && d.track !== focusFilter) continue;
+          var done = dayCompletedCount(d.dateStr);
+          if (statusFilter === 'pending' && done === 4) continue;
+          if (statusFilter === 'done' && done < 4) continue;
+          if (q) {
+            var blob = (d.label + ' ' + d.track + ' ' + d.tasks.core + ' ' + d.tasks.secondary + ' ' + d.tasks.typing + ' ' + d.tasks.career + ' ' + (state.notes[d.dateStr] || '')).toLowerCase();
+            if (blob.indexOf(q) === -1) continue;
+          }
+          filtered.push(d);
+        }
+
+        if (countEl) countEl.textContent = 'Showing ' + filtered.length + ' of 120 days (click any card to open in Spotlight above)';
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="md:col-span-2 bg-surface border border-stroke rounded-2xl p-8 text-center text-xs text-slate-400">No days match your filters. Try clicking "Reset Filters".</div>';
+          return;
+        }
+
+        var html = '';
+        for (var k = 0; k < filtered.length; k++) {
+          var item = filtered[k];
+          var cnt = dayCompletedCount(item.dateStr);
+          var isSel = item.dateStr === selectedDayStr;
+          html +=
+            '<button type="button" data-select-day="' + item.dateStr + '" class="text-left p-4 rounded-2xl border transition flex flex-col gap-2 ' +
+              (isSel ? 'bg-sky-500/10 border-sky-500/50' : 'bg-surface hover:bg-surface2 border-stroke') + '">' +
+              '<div class="flex items-center justify-between gap-2 w-full">' +
+                '<div class="flex items-center gap-2 min-w-0">' +
+                  '<span class="text-[11px] font-mono font-bold text-slate-400">D' + item.idx + '</span>' +
+                  '<span class="text-xs font-bold text-white truncate">' + esc(item.label) + '</span>' +
+                '</div>' +
+                '<span class="text-[10px] px-2 py-0.5 rounded-full border font-semibold shrink-0 ' + trackBadgeClass(item.track) + '">' + esc(item.track) + '</span>' +
+              '</div>' +
+              '<p class="text-[11px] text-slate-300 line-clamp-2">' + esc(item.tasks.core) + '</p>' +
+              '<div class="flex items-center justify-between gap-2 w-full pt-1">' +
+                '<div class="flex items-center gap-1">' +
+                  '<span class="w-2 h-2 rounded-full ' + (isTaskDone(item.dateStr, 'typing') ? 'bg-emerald-400' : 'bg-slate-600') + '" title="Typing"></span>' +
+                  '<span class="w-2 h-2 rounded-full ' + (isTaskDone(item.dateStr, 'core') ? 'bg-emerald-400' : 'bg-slate-600') + '" title="Core"></span>' +
+                  '<span class="w-2 h-2 rounded-full ' + (isTaskDone(item.dateStr, 'secondary') ? 'bg-emerald-400' : 'bg-slate-600') + '" title="Secondary"></span>' +
+                  '<span class="w-2 h-2 rounded-full ' + (isTaskDone(item.dateStr, 'career') ? 'bg-emerald-400' : 'bg-slate-600') + '" title="Career"></span>' +
+                '</div>' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="text-[10px] text-sky-400 font-semibold">📋 Steps</span>' +
+                  '<span class="text-[11px] font-bold ' + (cnt === 4 ? 'text-emerald-400' : 'text-slate-400') + '">' + cnt + '/4 Done</span>' +
+                '</div>' +
+              '</div>' +
+            '</button>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      // ============================================================
+      // 8. TYPING LAB: BUILT-IN SPEED TEST + SVG WPM CHART
+      // ============================================================
+      var tyDuration = 60;
+      var tyPromptIdx = 0;
+      var tyTimer = null;
+      var tyStartMs = 0;
+      var tyRunning = false;
+      var tyFinished = false;
+      var tyLastResult = { wpm: 0, acc: 100 };
+
+      function renderTypingPromptHighlight(typed) {
+        var box = document.getElementById('ty-display-box');
+        if (!box) return;
+        var prompt = TYPING_PROMPTS[tyPromptIdx];
+        var html = '';
+        for (var i = 0; i < prompt.length; i++) {
+          var ch = esc(prompt[i]);
+          if (i < typed.length) {
+            html += '<span class="ty-char ' + (typed[i] === prompt[i] ? 'ty-ok' : 'ty-err') + '">' + ch + '</span>';
+          } else if (i === typed.length) {
+            html += '<span class="ty-char ty-cur">' + ch + '</span>';
+          } else {
+            html += '<span class="ty-char ty-rem">' + ch + '</span>';
+          }
+        }
+        box.innerHTML = html;
+      }
+
+      function computeTypingStats(typed) {
+        var prompt = TYPING_PROMPTS[tyPromptIdx];
+        var correct = 0;
+        for (var i = 0; i < typed.length && i < prompt.length; i++) {
+          if (typed[i] === prompt[i]) correct++;
+        }
+        var acc = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
+        var elapsedMin = Math.max((Date.now() - tyStartMs) / 60000, 1 / 60);
+        var wpm = tyRunning || tyFinished ? Math.round((correct / 5) / elapsedMin) : 0;
+        return { wpm: wpm, acc: acc, donePrompt: typed.length >= prompt.length };
+      }
+
+      function resetTypingTest(nextPrompt) {
+        clearInterval(tyTimer);
+        tyTimer = null;
+        tyRunning = false;
+        tyFinished = false;
+        tyStartMs = 0;
+        if (nextPrompt) tyPromptIdx = (tyPromptIdx + 1) % TYPING_PROMPTS.length;
+
+        var inp = document.getElementById('ty-input');
+        if (inp) { inp.value = ''; inp.disabled = false; }
+        document.getElementById('ty-live-time').textContent = tyDuration + 's';
+        document.getElementById('ty-live-wpm').textContent = '0';
+        document.getElementById('ty-live-acc').textContent = '100%';
+        document.getElementById('btn-ty-save-score').classList.add('hidden');
+        document.getElementById('ty-status-msg').textContent = 'Start typing to begin your ' + tyDuration + 's warm-up.';
+        renderTypingPromptHighlight('');
+      }
+
+      function finishTypingTest(reason) {
+        clearInterval(tyTimer);
+        tyTimer = null;
+        tyRunning = false;
+        tyFinished = true;
+        var inp = document.getElementById('ty-input');
+        var typed = inp ? inp.value : '';
+        var stats = computeTypingStats(typed);
+        tyLastResult = { wpm: stats.wpm, acc: stats.acc };
+        if (inp) inp.disabled = true;
+        document.getElementById('ty-live-wpm').textContent = stats.wpm;
+        document.getElementById('ty-live-acc').textContent = stats.acc + '%';
+        document.getElementById('ty-status-msg').textContent = reason + ' — ' + stats.wpm + ' WPM @ ' + stats.acc + '% accuracy!';
+        document.getElementById('btn-ty-save-score').classList.remove('hidden');
+      }
+
+      function handleTypingInput() {
+        var inp = document.getElementById('ty-input');
+        if (!inp || tyFinished) return;
+        var typed = inp.value;
+
+        if (!tyRunning && typed.length > 0) {
+          tyRunning = true;
+          tyStartMs = Date.now();
+          tyTimer = setInterval(function () {
+            var left = Math.max(0, tyDuration - Math.floor((Date.now() - tyStartMs) / 1000));
+            document.getElementById('ty-live-time').textContent = left + 's';
+            var st = computeTypingStats(inp.value);
+            document.getElementById('ty-live-wpm').textContent = st.wpm;
+            document.getElementById('ty-live-acc').textContent = st.acc + '%';
+            if (left <= 0) finishTypingTest('Time up');
+          }, 250);
+        }
+
+        renderTypingPromptHighlight(typed);
+        var stats = computeTypingStats(typed);
+        document.getElementById('ty-live-wpm').textContent = stats.wpm;
+        document.getElementById('ty-live-acc').textContent = stats.acc + '%';
+        if (stats.donePrompt) finishTypingTest('Prompt completed');
+      }
+
+      function renderTypingLogsAndChart() {
+        var logs = state.typingLogs.slice().sort(function (a, b) {
+          return a.date > b.date ? 1 : (a.date < b.date ? -1 : 0);
+        });
+
+        // Summary Stats
+        var sumWpm = 0, bestWpm = 0, sumAcc = 0;
+        for (var i = 0; i < logs.length; i++) {
+          var w = Number(logs[i].wpm) || 0;
+          var a = Number(logs[i].acc) || 0;
+          sumWpm += w; sumAcc += a;
+          if (w > bestWpm) bestWpm = w;
+        }
+        document.getElementById('ty-stat-avg').textContent = logs.length ? Math.round(sumWpm / logs.length) : 0;
+        document.getElementById('ty-stat-best').textContent = bestWpm;
+        document.getElementById('ty-stat-acc').textContent = (logs.length ? Math.round(sumAcc / logs.length) : 0) + '%';
+
+        // SVG Chart
+        var chart = document.getElementById('wpm-chart-container');
+        if (chart) {
+          if (logs.length === 0) {
+            chart.innerHTML = '<div class="text-center text-xs text-slate-500 p-6">No typing sessions logged yet.<br/>Complete the quick test above or add a Monkeytype score!</div>';
+          } else {
+            var W = 560, H = 190, padL = 38, padR = 16, padT = 18, padB = 28;
+            var maxVal = Math.max(60, bestWpm + 10);
+            var minVal = 0;
+            var plotW = W - padL - padR;
+            var plotH = H - padT - padB;
+            var xOf = function (idx) {
+              return logs.length === 1 ? padL + plotW / 2 : padL + (idx / (logs.length - 1)) * plotW;
+            };
+            var yOf = function (val) {
+              return padT + plotH - ((val - minVal) / (maxVal - minVal)) * plotH;
+            };
+
+            var targetY = yOf(50);
+            var pts = [];
+            var dots = '';
+            for (var p = 0; p < logs.length; p++) {
+              var cx = xOf(p).toFixed(1);
+              var cy = yOf(Number(logs[p].wpm) || 0).toFixed(1);
+              pts.push(cx + ',' + cy);
+              dots += '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#38bdf8" stroke="#0b1020" stroke-width="2"><title>' + esc(logs[p].date) + ': ' + logs[p].wpm + ' WPM (' + logs[p].acc + '%)</title></circle>';
+              if (logs.length <= 12 || p === 0 || p === logs.length - 1 || p % Math.ceil(logs.length / 6) === 0) {
+                dots += '<text x="' + cx + '" y="' + (H - 8) + '" fill="#64748b" font-size="9" text-anchor="middle">' + esc(logs[p].date.slice(5)) + '</text>';
+              }
+            }
+
+            var gridSvg = '';
+            [0, Math.round(maxVal / 2), maxVal].forEach(function (gv) {
+              var gy = yOf(gv).toFixed(1);
+              gridSvg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#1e293b" stroke-width="1"/>';
+              gridSvg += '<text x="' + (padL - 6) + '" y="' + (Number(gy) + 3) + '" fill="#64748b" font-size="9" text-anchor="end">' + gv + '</text>';
+            });
+
+            var areaPath = '';
+            if (logs.length > 1) {
+              areaPath = '<polygon points="' + padL + ',' + (padT + plotH) + ' ' + pts.join(' ') + ' ' + (padL + plotW) + ',' + (padT + plotH) + '" fill="url(#wpmGrad)" />';
+            }
+
+            chart.innerHTML =
+              '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto">' +
+                '<defs><linearGradient id="wpmGrad" x1="0" y1="0" x2="0" y2="1">' +
+                  '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>' +
+                '</linearGradient></defs>' +
+                gridSvg +
+                '<line x1="' + padL + '" y1="' + targetY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + targetY.toFixed(1) + '" stroke="#10b981" stroke-dasharray="4,4" stroke-width="1.2"/>' +
+                '<text x="' + (W - padR - 2) + '" y="' + (targetY - 4).toFixed(1) + '" fill="#34d399" font-size="9" text-anchor="end">50 WPM goal</text>' +
+                areaPath +
+                (logs.length > 1 ? '<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts.join(' ') + '"/>' : '') +
+                dots +
+              '</svg>';
+          }
+        }
+
+        // Logs list
+        var listEl = document.getElementById('typing-logs-list');
+        if (listEl) {
+          var rev = logs.slice().reverse();
+          var lhtml = '';
+          for (var r = 0; r < rev.length; r++) {
+            var entry = rev[r];
+            lhtml +=
+              '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-obsidian border border-stroke text-xs">' +
+                '<div class="flex items-center gap-3 min-w-0">' +
+                  '<span class="font-mono text-slate-400 shrink-0">' + esc(entry.date) + '</span>' +
+                  '<span class="font-bold text-emerald-400 shrink-0">' + esc(entry.wpm) + ' WPM</span>' +
+                  '<span class="text-sky-400 shrink-0">' + esc(entry.acc) + '%</span>' +
+                  '<span class="text-slate-500 truncate hidden sm:inline">' + esc(entry.note || '') + '</span>' +
+                '</div>' +
+                '<button type="button" data-del-typing="' + esc(entry.id) + '" class="text-rose-400 hover:text-rose-300 font-bold px-1.5" title="Delete log">✕</button>' +
+              '</div>';
+          }
+          listEl.innerHTML = lhtml;
+        }
+      }
+
+      // ============================================================
+      // 9. GITHUB PROFILE PRO
+      // ============================================================
+      function renderChecklists() {
+        var renderOne = function (containerId, list, store, prefix) {
+          var box = document.getElementById(containerId);
+          if (!box) return;
+          var html = '';
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i];
+            var checked = !!store[item.id];
+            html +=
+              '<label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ' +
+                (checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-obsidian border-stroke hover:border-slate-600') + '">' +
+                '<input type="checkbox" data-audit="' + prefix + '|' + item.id + '" ' + (checked ? 'checked' : '') + ' class="mt-0.5 w-4 h-4 accent-emerald-500 rounded shrink-0" />' +
+                '<div>' +
+                  '<div class="text-xs font-bold ' + (checked ? 'text-emerald-300 line-through' : 'text-white') + '">' + esc(item.title) + '</div>' +
+                  '<div class="text-[11px] text-slate-400 mt-0.5">' + esc(item.desc) + '</div>' +
+                '</div>' +
+              '</label>';
+          }
+          box.innerHTML = html;
+        };
+        renderOne('gh-checklist', GH_CHECKLIST, state.ghChecks, 'gh');
+        renderOne('li-checklist', LI_CHECKLIST, state.liChecks, 'li');
+      }
+
+      function renderSkillToggles() {
+        var box = document.getElementById('skill-toggles');
+        if (!box) return;
+        var html = '';
+        for (var i = 0; i < ALL_SKILLS.length; i++) {
+          var sk = ALL_SKILLS[i];
+          var active = state.skills.indexOf(sk) !== -1;
+          html +=
+            '<button type="button" data-toggle-skill="' + esc(sk) + '" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ' +
+              (active ? 'bg-sky-500/20 text-sky-300 border-sky-500/40' : 'bg-obsidian text-slate-400 border-stroke hover:text-white') + '">' +
+              (active ? '✓ ' : '+ ') + esc(sk) +
+            '</button>';
+        }
+        box.innerHTML = html;
+      }
+
+      function updateReadmeBuilder() {
+        var name = (document.getElementById('rb-name').value || 'Your Name').trim();
+        var user = (document.getElementById('rb-user').value || 'your-username').trim();
+        var uni = (document.getElementById('rb-uni').value || 'Karnavati University (UIT)').trim();
+        var focus = (document.getElementById('rb-focus').value || 'DSA in C++, Python & Applied AI').trim();
+
+        state.readme = { name: name, user: user, uni: uni, focus: focus };
+        saveState();
+
+        var skillsList = state.skills.length ? state.skills.join(' · ') : 'Python · C++ · Git';
+        var md =
+          '# Hi there, I am ' + name + ' 👋\n\n' +
+          'B.Tech AIML (Generative AI) student at **' + uni + '**.\n' +
+          'Currently building strong fundamentals in **' + focus + '**.\n\n' +
+          '## 🚀 Current Sem 2 Focus\n' +
+          '- Practicing **Data Structures & Algorithms** in C++ (Arrays, Trees, Graphs & STL)\n' +
+          '- Mastering **Python, NumPy, Pandas & Applied AI** via hands-on notebooks\n' +
+          '- Pushing clean code & mini-projects consistently to GitHub\n\n' +
+          '## 🛠️ Tech Stack & Tools\n' +
+          BT + skillsList + BT + '\n\n' +
+          '## 📊 GitHub Stats\n' +
+          '![GitHub Stats](https://github-readme-stats.vercel.app/api?username=' + encodeURIComponent(user) + '&show_icons=true&theme=tokyonight)\n\n' +
+          '## 📫 Connect With Me\n' +
+          '- GitHub: https://github.com/' + user + '\n' +
+          '- Always open to collaborations, study groups & internship mentorship!\n';
+
+        var rawEl = document.getElementById('rb-raw');
+        if (rawEl) rawEl.value = md;
+
+        var prevEl = document.getElementById('rb-preview');
+        if (prevEl) {
+          prevEl.innerHTML =
+            '<h1>Hi there, I am ' + esc(name) + ' 👋</h1>' +
+            '<p>B.Tech AIML (Generative AI) student at <strong>' + esc(uni) + '</strong>.<br/>Currently building strong fundamentals in <strong>' + esc(focus) + '</strong>.</p>' +
+            '<h2>🚀 Current Sem 2 Focus</h2>' +
+            '<ul>' +
+              '<li>Practicing <strong>Data Structures &amp; Algorithms</strong> in C++ (Arrays, Trees, Graphs &amp; STL)</li>' +
+              '<li>Mastering <strong>Python, NumPy, Pandas &amp; Applied AI</strong> via hands-on notebooks</li>' +
+              '<li>Pushing clean code &amp; mini-projects consistently to GitHub</li>' +
+            '</ul>' +
+            '<h2>🛠️ Tech Stack &amp; Tools</h2>' +
+            '<p><code>' + esc(skillsList) + '</code></p>' +
+            '<h2>📫 Connect With Me</h2>' +
+            '<p>GitHub: <a href="https://github.com/' + encodeURIComponent(user) + '" target="_blank" rel="noopener noreferrer">github.com/' + esc(user) + '</a></p>';
+        }
+      }
+
+      function downloadReadme() {
+        var md = document.getElementById('rb-raw').value;
+        try {
+          var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'README.md';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Downloaded README.md!', '📥');
+        } catch (e) {
+          copyText(md, 'README.md');
+        }
+      }
+
+      function renderGitCheatSheet() {
+        var box = document.getElementById('git-cheatsheet');
+        if (!box) return;
+        var html = '';
+        for (var i = 0; i < GIT_CHEATSHEET.length; i++) {
+          var g = GIT_CHEATSHEET[i];
+          html +=
+            '<button type="button" data-copy-git="' + i + '" class="text-left p-3 rounded-xl bg-obsidian hover:bg-surface2 border border-stroke transition flex flex-col gap-1">' +
+              '<span class="text-[11px] font-semibold text-slate-400 flex items-center justify-between w-full"><span>' + esc(g.label) + '</span><span class="text-sky-400 text-[10px]">Click to copy</span></span>' +
+              '<code class="text-[11px] font-mono text-emerald-300 break-all">' + esc(g.cmd) + '</code>' +
+            '</button>';
+        }
+        box.innerHTML = html;
+      }
+
+      // ============================================================
+      // 10. LINKEDIN PROFILE PRO
+      // ============================================================
+      function updateLinkedInTemplates() {
+        var name = (document.getElementById('li-name').value || 'Your Name').trim();
+        var uni = (document.getElementById('li-uni').value || 'Karnavati University (UIT)').trim();
+        var proj = (document.getElementById('li-project').value || 'Python Mini-Project').trim();
+        var goal = (document.getElementById('li-goal').value || 'AI/ML Internships').trim();
+
+        state.li = { name: name, uni: uni, project: proj, goal: goal };
+        saveState();
+
+        currentHeadlines = [
+          'B.Tech AIML (GenAI) @ ' + uni + ' | C++ DSA · Python · Applied AI | Building in Public',
+          'AIML & Generative AI Undergrad | Python, NumPy, Pandas & C++ | Exploring ' + goal,
+          'First-Year CS/AIML Builder | Sharing Weekly Code & Mini-Projects | GitHub Active'
+        ];
+
+        var hlBox = document.getElementById('li-headlines');
+        if (hlBox) {
+          var hhtml = '';
+          for (var i = 0; i < currentHeadlines.length; i++) {
+            hhtml +=
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-obsidian border border-stroke">' +
+                '<span class="text-xs text-slate-100 leading-snug">' + esc(currentHeadlines[i]) + '</span>' +
+                '<button type="button" data-copy-hl="' + i + '" class="shrink-0 px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold">Copy</button>' +
+              '</div>';
+          }
+          hlBox.innerHTML = hhtml;
+        }
+
+        var about =
+          'Hi, I am ' + name + ', a B.Tech Artificial Intelligence & Machine Learning (GenAI) student at ' + uni + '.\n\n' +
+          'Right now in Semester 2, I am focused on building rock-solid engineering fundamentals instead of rushing tutorials: practicing Data Structures & Algorithms in C++, sharpening Python (NumPy, Pandas, Scikit-learn), and strengthening Calculus & Linear Algebra behind modern AI.\n\n' +
+          'Recently built: ' + proj + '.\n' +
+          'Long-term direction: ' + goal + '. Always happy to connect with engineers, seniors, and fellow learners!';
+        var abEl = document.getElementById('li-about-box');
+        if (abEl) abEl.value = about;
+
+        currentPosts = [
+          {
+            title: 'Post 1: Learning Update (Week 4)',
+            body: 'Quick Sem 2 update from my AIML journey 🚀\n\nInstead of only watching tutorials, I switched to a 70/30 rule: 30% learning, 70% writing & debugging code daily.\n\nSo far this month I covered:\n• C++ Pointers, Arrays & STL vectors\n• Python functions, lists & dictionaries\n• Engineering Math matrices revision\n\nSmall daily commits add up fast. If you are also learning C++ or Python, let us connect!\n\n#AIML #Python #CPP #DSA #LearnInPublic'
+          },
+          {
+            title: 'Post 2: Mini-Project Showcase',
+            body: 'Just wrapped up my latest mini-project: "' + proj + '" 💻\n\nWhy I built it: To move from syntax exercises to solving a clean, working problem end-to-end.\n\nWhat I learned:\n1. Structuring code cleanly with Git commits\n2. Debugging edge cases instead of guessing\n3. Writing a clear README with setup steps\n\nCode is live on my GitHub (link in Featured). Feedback from seniors & devs is always welcome!\n\n#MachineLearning #Python #GitHub #GenAI #BTech'
+          }
+        ];
+
+        var pBox = document.getElementById('li-posts');
+        if (pBox) {
+          var phtml = '';
+          for (var p = 0; p < currentPosts.length; p++) {
+            phtml +=
+              '<div class="bg-obsidian border border-stroke rounded-xl p-3.5 flex flex-col justify-between gap-2.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="text-xs font-bold text-white">' + esc(currentPosts[p].title) + '</span>' +
+                  '<button type="button" data-copy-post="' + p + '" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold">Copy Post</button>' +
+                '</div>' +
+                '<pre class="text-[11px] text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">' + esc(currentPosts[p].body) + '</pre>' +
+              '</div>';
+          }
+          pBox.innerHTML = phtml;
+        }
+      }
+
+      function renderConnNotes() {
+        var grid = document.getElementById('li-conn-grid');
+        if (!grid) return;
+        var items = [
+          { key: 'senior', label: 'To College Senior / Alumni' },
+          { key: 'prof', label: 'To Faculty / Professor' },
+          { key: 'recruiter', label: 'To Recruiter / Engineer' },
+          { key: 'peer', label: 'To Fellow Student / Peer' }
+        ];
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var txt = state.connNotes[it.key] || '';
+          html +=
+            '<div class="bg-obsidian border border-stroke rounded-xl p-3.5 space-y-2">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-xs font-bold text-white">' + esc(it.label) + '</span>' +
+                '<div class="flex items-center gap-2">' +
+                  '<span id="conn-cnt-' + it.key + '" class="text-[10px] font-mono font-bold">0/300</span>' +
+                  '<button type="button" data-copy-target="conn-ta-' + it.key + '" class="px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">Copy</button>' +
+                '</div>' +
+              '</div>' +
+              '<textarea id="conn-ta-' + it.key + '" data-conn-key="' + it.key + '" rows="3" class="w-full bg-surface border border-stroke rounded-lg p-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">' + esc(txt) + '</textarea>' +
+            '</div>';
+        }
+        grid.innerHTML = html;
+        updateConnCounters();
+      }
+
+      function updateConnCounters() {
+        var keys = ['senior', 'prof', 'recruiter', 'peer'];
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          var ta = document.getElementById('conn-ta-' + k);
+          var badge = document.getElementById('conn-cnt-' + k);
+          if (!ta || !badge) continue;
+          var len = ta.value.length;
+          badge.textContent = len + '/300';
+          badge.className = 'text-[10px] font-mono font-bold ' +
+            (len > 300 ? 'text-rose-400' : (len > 260 ? 'text-amber-300' : 'text-emerald-400'));
+        }
+      }
+
+      // ============================================================
+      // 11. SETUP & RESOURCES
+      // ============================================================
+      function renderSetupExtensions() {
+        var box = document.getElementById('setup-extensions');
+        if (!box) return;
+        var done = 0;
+        var html = '';
+        for (var i = 0; i < SETUP_EXTENSIONS.length; i++) {
+          var ex = SETUP_EXTENSIONS[i];
+          var checked = !!state.setupExts[ex.id];
+          if (checked) done++;
+          html +=
+            '<label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ' +
+              (checked ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-obsidian border-stroke hover:border-slate-600') + '">' +
+              '<input type="checkbox" data-setup-ext="' + ex.id + '" ' + (checked ? 'checked' : '') + ' class="mt-0.5 w-4 h-4 accent-emerald-500 rounded shrink-0" />' +
+              '<div>' +
+                '<div class="text-xs font-bold ' + (checked ? 'text-emerald-300 line-through' : 'text-white') + '">' + esc(ex.name) + ' <span class="text-[10px] font-mono text-slate-500">(' + esc(ex.publisher) + ')</span></div>' +
+                '<div class="text-[11px] text-slate-400 mt-0.5">' + esc(ex.use) + '</div>' +
+              '</div>' +
+            '</label>';
+        }
+        box.innerHTML = html;
+        var badge = document.getElementById('ext-count-badge');
+        if (badge) badge.textContent = done + '/' + SETUP_EXTENSIONS.length;
+      }
+
+      var currentResFilter = 'All';
+      function renderResources() {
+        var grid = document.getElementById('resources-grid');
+        if (!grid) return;
+        var pills = document.querySelectorAll('.res-pill');
+        for (var p = 0; p < pills.length; p++) {
+          var act = pills[p].getAttribute('data-res-filter') === currentResFilter;
+          pills[p].className = 'res-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition ' +
+            (act ? 'bg-sky-600 text-white' : 'bg-surface2 text-slate-300 border border-stroke hover:bg-slate-700/60');
+        }
+
+        var html = '';
+        for (var i = 0; i < RESOURCES.length; i++) {
+          var r = RESOURCES[i];
+          if (currentResFilter !== 'All' && r.cat !== currentResFilter) continue;
+          var badgeCls = r.cat === 'Core AIML' ? 'bg-emerald-500/15 text-emerald-300'
+            : (r.cat === 'Practice' ? 'bg-sky-500/15 text-sky-300'
+            : (r.cat === 'Daily Habit' ? 'bg-amber-500/15 text-amber-300'
+            : (r.cat === 'Medium' ? 'bg-violet-500/15 text-violet-300' : 'bg-slate-500/20 text-slate-300')));
+          html +=
+            '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" class="bg-surface hover:bg-surface2 border border-stroke rounded-2xl p-4 flex flex-col justify-between gap-3 transition">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ' + badgeCls + '">' + esc(r.cat) + '</span>' +
+                  '<span class="text-[10px] font-mono text-slate-400">' + esc(r.tag) + '</span>' +
+                '</div>' +
+                '<h3 class="text-sm font-bold text-white mt-2">' + esc(r.name) + '</h3>' +
+                '<p class="text-xs text-slate-400 mt-1 leading-relaxed">' + esc(r.desc) + '</p>' +
+              '</div>' +
+              '<span class="text-xs font-semibold text-sky-400">Open Resource ↗</span>' +
+            '</a>';
+        }
+        grid.innerHTML = html;
+      }
+
+      // ============================================================
+      // 12. EXPORT / IMPORT / RESET
+      // ============================================================
+      function exportJSON() {
+        try {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'sem2_aiml_hub_backup.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON downloaded!', '💾');
+        } catch (e) {
+          showToast('Backup export failed', '⚠️');
+        }
+      }
+
+      function handleImportFile(ev) {
+        var file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            state = sanitizeState(JSON.parse(String(reader.result || '{}')));
+            saveState();
+            syncFormInputsFromState();
+            renderAll();
+            showToast('Backup restored successfully!', '🎉');
+          } catch (e) {
+            showToast('Invalid JSON backup file', '⚠️');
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = '';
+      }
+
+      function syncFormInputsFromState() {
+        document.getElementById('rb-name').value = state.readme.name;
+        document.getElementById('rb-user').value = state.readme.user;
+        document.getElementById('rb-uni').value = state.readme.uni;
+        document.getElementById('rb-focus').value = state.readme.focus;
+        document.getElementById('li-name').value = state.li.name;
+        document.getElementById('li-uni').value = state.li.uni;
+        document.getElementById('li-project').value = state.li.project;
+        document.getElementById('li-goal').value = state.li.goal;
+      }
+
+      function renderAll() {
+        renderSubjects();
+        updateKPIsAndRoadmap();
+        updateMonthPills();
+        renderDaySpotlight();
+        renderPlannerList();
+        renderTypingLogsAndChart();
+        renderChecklists();
+        renderSkillToggles();
+        updateReadmeBuilder();
+        renderGitCheatSheet();
+        updateLinkedInTemplates();
+        renderConnNotes();
+        renderSetupExtensions();
+        renderResources();
+      }
+
+      // ============================================================
+      // 13. EVENT DELEGATION & BOOTSTRAP (Zero inline JS handlers)
+      // ============================================================
+      function bindEvents() {
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+
+          // Sidebar / Mobile tab buttons
+          var tabBtn = t.closest('[data-tab]');
+          if (tabBtn) {
+            e.preventDefault();
+            switchTab(tabBtn.getAttribute('data-tab'));
+            return;
+          }
+
+          // Quick jump shortcut buttons on Overview
+          var gotoBtn = t.closest('[data-goto]');
+          if (gotoBtn) {
+            e.preventDefault();
+            switchTab(gotoBtn.getAttribute('data-goto'));
+            return;
+          }
+
+          // Month filter pills
+          var mPill = t.closest('[data-month]');
+          if (mPill) {
+            selectedMonth = mPill.getAttribute('data-month');
+            updateMonthPills();
+            renderPlannerList();
+            return;
+          }
+
+          // Select a day card / Prev / Next
+          var dayBtn = t.closest('[data-select-day]');
+          if (dayBtn && !dayBtn.disabled) {
+            selectedDayStr = dayBtn.getAttribute('data-select-day');
+            var dayObj = getDayByStr(selectedDayStr);
+            if (selectedMonth !== 'all' && selectedMonth !== dayObj.monthKey) {
+              selectedMonth = dayObj.monthKey;
+              updateMonthPills();
+            }
+            renderDaySpotlight();
+            renderPlannerList();
+            return;
+          }
+
+          // Mark all 4 tasks for spotlight day
+          var markAll = t.closest('[data-mark-all]');
+          if (markAll) {
+            var ds = markAll.getAttribute('data-mark-all');
+            var makeDone = dayCompletedCount(ds) < 4;
+            state.tasks[ds] = { typing: makeDone, core: makeDone, secondary: makeDone, career: makeDone };
+            saveState();
+            renderDaySpotlight();
+            renderPlannerList();
+            updateKPIsAndRoadmap();
+            return;
+          }
+
+          // Toggle single task step-by-step How-To panel
+          var stepToggle = t.closest('[data-toggle-step]');
+          if (stepToggle) {
+            var skey = stepToggle.getAttribute('data-toggle-step');
+            openSteps[skey] = !openSteps[skey];
+            renderDaySpotlight();
+            return;
+          }
+
+          // Expand or collapse all 4 step-by-step panels
+          var allStepsBtn = t.closest('[data-toggle-all-steps]');
+          if (allStepsBtn) {
+            var currentlyAllOpen = openSteps.typing && openSteps.core && openSteps.secondary && openSteps.career;
+            var nextVal = !currentlyAllOpen;
+            openSteps = { typing: nextVal, core: nextVal, secondary: nextVal, career: nextVal };
+            renderDaySpotlight();
+            return;
+          }
+
+          // Copy command inside a step-by-step guide
+          var cmdBtn = t.closest('[data-copy-cmd-idx]');
+          if (cmdBtn) {
+            var cmdTxt = currentStepCmds[Number(cmdBtn.getAttribute('data-copy-cmd-idx'))];
+            if (cmdTxt) copyText(cmdTxt, 'Command');
+            return;
+          }
+
+          // Typing duration buttons
+          var durBtn = t.closest('[data-ty-dur]');
+          if (durBtn) {
+            tyDuration = Number(durBtn.getAttribute('data-ty-dur'));
+            var dbs = document.querySelectorAll('.ty-dur-btn');
+            for (var i = 0; i < dbs.length; i++) {
+              var on = Number(dbs[i].getAttribute('data-ty-dur')) === tyDuration;
+              dbs[i].className = 'ty-dur-btn px-2.5 py-1 rounded-lg text-xs font-semibold border ' +
+                (on ? 'bg-sky-600 text-white border-sky-500' : 'bg-surface2 text-slate-300 border-stroke');
+            }
+            resetTypingTest(false);
+            return;
+          }
+
+          // Focus typing input when clicking display box
+          if (t.closest('#ty-display-box')) {
+            var ti = document.getElementById('ty-input');
+            if (ti && !ti.disabled) ti.focus();
+            return;
+          }
+
+          // Delete typing log
+          var delTy = t.closest('[data-del-typing]');
+          if (delTy) {
+            var delId = delTy.getAttribute('data-del-typing');
+            state.typingLogs = state.typingLogs.filter(function (x) { return String(x.id) !== delId; });
+            saveState();
+            renderTypingLogsAndChart();
+            updateKPIsAndRoadmap();
+            return;
+          }
+
+          // Skill toggle chips for README builder
+          var skBtn = t.closest('[data-toggle-skill]');
+          if (skBtn) {
+            var sk = skBtn.getAttribute('data-toggle-skill');
+            var pos = state.skills.indexOf(sk);
+            if (pos === -1) state.skills.push(sk);
+            else state.skills.splice(pos, 1);
+            saveState();
+            renderSkillToggles();
+            updateReadmeBuilder();
+            return;
+          }
+
+          // Copy by target element ID
+          var copyTarget = t.closest('[data-copy-target]');
+          if (copyTarget) {
+            var el = document.getElementById(copyTarget.getAttribute('data-copy-target'));
+            if (el) copyText(el.value || el.textContent || '', 'Template');
+            return;
+          }
+
+          // Copy git command
+          var gitBtn = t.closest('[data-copy-git]');
+          if (gitBtn) {
+            var gItem = GIT_CHEATSHEET[Number(gitBtn.getAttribute('data-copy-git'))];
+            if (gItem) copyText(gItem.cmd, gItem.label);
+            return;
+          }
+
+          // Copy LinkedIn headline
+          var hlBtn = t.closest('[data-copy-hl]');
+          if (hlBtn) {
+            var hl = currentHeadlines[Number(hlBtn.getAttribute('data-copy-hl'))];
+            if (hl) copyText(hl, 'Headline');
+            return;
+          }
+
+          // Copy LinkedIn post
+          var postBtn = t.closest('[data-copy-post]');
+          if (postBtn) {
+            var post = currentPosts[Number(postBtn.getAttribute('data-copy-post'))];
+            if (post) copyText(post.body, post.title);
+            return;
+          }
+
+          // Resource filter pills
+          var rPill = t.closest('[data-res-filter]');
+          if (rPill) {
+            currentResFilter = rPill.getAttribute('data-res-filter');
+            renderResources();
+            return;
+          }
+
+          // Backdrop click closes reset modal
+          if (t.id === 'reset-modal') closeResetModal();
+        });
+
+        // Delegated checkbox changes
+        document.addEventListener('change', function (e) {
+          var t = e.target;
+          if (t.hasAttribute('data-day-task')) {
+            var parts = t.getAttribute('data-day-task').split('|');
+            var ds = parts[0], key = parts[1];
+            if (!state.tasks[ds]) state.tasks[ds] = {};
+            state.tasks[ds][key] = t.checked;
+            saveState();
+            renderDaySpotlight();
+            renderPlannerList();
+            updateKPIsAndRoadmap();
+          } else if (t.hasAttribute('data-audit')) {
+            var ap = t.getAttribute('data-audit').split('|');
+            if (ap[0] === 'gh') state.ghChecks[ap[1]] = t.checked;
+            else state.liChecks[ap[1]] = t.checked;
+            saveState();
+            renderChecklists();
+            updateKPIsAndRoadmap();
+          } else if (t.hasAttribute('data-setup-ext')) {
+            state.setupExts[t.getAttribute('data-setup-ext')] = t.checked;
+            saveState();
+            renderSetupExtensions();
+          }
+        });
+
+        // Delegated input listeners
+        document.addEventListener('input', function (e) {
+          var t = e.target;
+          if (t.hasAttribute('data-note-day')) {
+            state.notes[t.getAttribute('data-note-day')] = t.value;
+            saveState();
+          } else if (t.hasAttribute('data-conn-key')) {
+            state.connNotes[t.getAttribute('data-conn-key')] = t.value;
+            saveState();
+            updateConnCounters();
+          } else if (t.id === 'ty-input') {
+            handleTypingInput();
+          } else if (t.id === 'planner-search') {
+            renderPlannerList();
+          } else if (t.id === 'rb-name' || t.id === 'rb-user' || t.id === 'rb-uni' || t.id === 'rb-focus') {
+            updateReadmeBuilder();
+          } else if (t.id === 'li-name' || t.id === 'li-uni' || t.id === 'li-project' || t.id === 'li-goal') {
+            updateLinkedInTemplates();
+          }
+        });
+
+        // Direct control bindings
+        document.getElementById('planner-focus-filter').addEventListener('change', renderPlannerList);
+        document.getElementById('planner-status-filter').addEventListener('change', renderPlannerList);
+        document.getElementById('btn-jump-next-ov').addEventListener('click', jumpToNextPending);
+        document.getElementById('btn-jump-next-pl').addEventListener('click', jumpToNextPending);
+        document.getElementById('btn-reset-filters').addEventListener('click', function () {
+          selectedMonth = 'all';
+          document.getElementById('planner-search').value = '';
+          document.getElementById('planner-focus-filter').value = 'all';
+          document.getElementById('planner-status-filter').value = 'all';
+          updateMonthPills();
+          renderPlannerList();
+        });
+
+        document.getElementById('btn-ty-restart').addEventListener('click', function () { resetTypingTest(true); });
+        document.getElementById('btn-ty-save-score').addEventListener('click', function () {
+          var today = document.getElementById('t-date').value || '2027-01-01';
+          state.typingLogs.push({ id: Date.now() + Math.random(), date: today, wpm: tyLastResult.wpm, acc: tyLastResult.acc, note: 'Built-in ' + tyDuration + 's Test' });
+          saveState();
+          renderTypingLogsAndChart();
+          updateKPIsAndRoadmap();
+          document.getElementById('btn-ty-save-score').classList.add('hidden');
+          showToast('Saved ' + tyLastResult.wpm + ' WPM to chart!', '⌨️');
+        });
+
+        document.getElementById('btn-add-typing').addEventListener('click', function () {
+          var d = document.getElementById('t-date').value || '2027-01-01';
+          var w = Number(document.getElementById('t-wpm').value);
+          var a = Number(document.getElementById('t-acc').value);
+          var n = document.getElementById('t-note').value.trim();
+          if (!w || w < 5 || w > 250) { showToast('Enter valid WPM (5–250)', '⚠️'); return; }
+          if (!a || a < 1 || a > 100) a = 95;
+          state.typingLogs.push({ id: Date.now() + Math.random(), date: d, wpm: Math.round(w), acc: Math.round(a), note: n || 'Daily Practice' });
+          document.getElementById('t-wpm').value = '';
+          document.getElementById('t-acc').value = '';
+          document.getElementById('t-note').value = '';
+          saveState();
+          renderTypingLogsAndChart();
+          updateKPIsAndRoadmap();
+          showToast('Typing log added!', '📈');
+        });
+
+        document.getElementById('btn-copy-readme').addEventListener('click', function () {
+          copyText(document.getElementById('rb-raw').value, 'Profile README.md');
+        });
+        document.getElementById('btn-dl-readme').addEventListener('click', downloadReadme);
+
+        // Backup / Restore / Reset
+        var fileInp = document.getElementById('import-file-input');
+        fileInp.addEventListener('change', handleImportFile);
+        document.getElementById('btn-export-side').addEventListener('click', exportJSON);
+        document.getElementById('btn-export-mob').addEventListener('click', exportJSON);
+        document.getElementById('btn-import-side').addEventListener('click', function () { fileInp.click(); });
+        document.getElementById('btn-import-mob').addEventListener('click', function () { fileInp.click(); });
+        document.getElementById('btn-reset-side').addEventListener('click', openResetModal);
+        document.getElementById('btn-reset-cancel').addEventListener('click', closeResetModal);
+        document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+          state = defaultState();
+          saveState();
+          closeResetModal();
+          syncFormInputsFromState();
+          renderAll();
+          showToast('All progress reset cleanly', '🧹');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeResetModal();
+        });
+      }
+
+      // Initialize static textareas safely via JS so no markdown fences exist in HTML
+      function populateStaticTemplates() {
+        document.getElementById('tpl-project-readme').value = PROJECT_README_TPL;
+        document.getElementById('tpl-gitignore').value = GITIGNORE_TPL;
+        document.getElementById('tpl-verify-cmds').value = VERIFY_CMDS_TPL;
+        document.getElementById('tpl-vscode-json').value = VSCODE_JSON_TPL;
+      }
+
+      function init() {
+        bindEvents();
+        loadState();
+        populateStaticTemplates();
+        syncFormInputsFromState();
+        resetTypingTest(false);
+        renderAll();
+        switchTab('overview');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
